@@ -1,0 +1,273 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "A per-model entry sets one model's multi-agent surface",
+    "quality_profile": "showcase",
+    "output": "model-mode.html",
+    "repository": {
+      "url": "https://github.com/FredAmartey/opencodex.git",
+      "revision": "1b32ffdd133c83445540c6237fbc803b818fb5eb"
+    },
+    "legend": {
+      "mode": "all",
+      "entries": {
+        "frontend": {
+          "label": "Entry point"
+        },
+        "backend": {
+          "label": "Code path"
+        },
+        "database": {
+          "label": "Stored state"
+        },
+        "security": {
+          "label": "Codex global override"
+        },
+        "external": {
+          "label": "Codex"
+        },
+        "cloud": {
+          "visible": false
+        },
+        "messagebus": {
+          "visible": false
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "sync",
+      "label": "Catalog sync"
+    },
+    {
+      "id": "settings",
+      "label": "Settings"
+    },
+    {
+      "id": "requests",
+      "label": "Requests"
+    }
+  ],
+  "mainPath": [
+    "command",
+    "entries",
+    "entrypass",
+    "catalog",
+    "session"
+  ],
+  "nodes": [
+    {
+      "id": "modepass",
+      "lane": "sync",
+      "col": 0,
+      "type": "backend",
+      "label": "Mode pass",
+      "sublabel": "stamps every row",
+      "sources": [
+        {
+          "path": "src/codex/catalog/parsing.ts",
+          "line": 700,
+          "label": "applyGlobalMultiAgentMode"
+        }
+      ]
+    },
+    {
+      "id": "entrypass",
+      "lane": "sync",
+      "col": 1,
+      "type": "backend",
+      "label": "Per-model pass",
+      "sublabel": "new: entry replaces the stamp",
+      "sources": [
+        {
+          "path": "src/codex/catalog/parsing.ts",
+          "line": 681,
+          "end_line": 698,
+          "label": "applyMultiAgentMode"
+        }
+      ]
+    },
+    {
+      "id": "catalog",
+      "lane": "sync",
+      "col": 2,
+      "type": "database",
+      "label": "Codex catalog",
+      "sublabel": "multi_agent_version per row",
+      "sources": [
+        {
+          "path": "src/codex/catalog/build-entries.ts",
+          "line": 1014,
+          "end_line": 1023,
+          "label": "final stamping pass"
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "lane": "sync",
+      "col": 3,
+      "type": "external",
+      "label": "New Codex session",
+      "sublabel": "override first, then pin",
+      "sources": [
+        {
+          "path": "src/config/multi-agent-surface.ts",
+          "line": 143,
+          "end_line": 158,
+          "label": "override outranks pins"
+        }
+      ]
+    },
+    {
+      "id": "command",
+      "lane": "settings",
+      "col": 0,
+      "type": "frontend",
+      "label": "ocx v2 model-mode",
+      "sublabel": "new: or PUT /api/v2",
+      "sources": [
+        {
+          "path": "src/cli/v2-input.ts",
+          "line": 53,
+          "label": "model-mode verb"
+        },
+        {
+          "path": "src/server/management/agent-settings-routes.ts",
+          "line": 438,
+          "end_line": 442,
+          "label": "PUT /api/v2 patch"
+        }
+      ]
+    },
+    {
+      "id": "entries",
+      "lane": "settings",
+      "col": 1,
+      "type": "database",
+      "label": "multiAgentModeByModel",
+      "sublabel": "new: model id to v1, v2, v2-plaintext",
+      "sources": [
+        {
+          "path": "src/types/config.ts",
+          "line": 993,
+          "label": "config field"
+        },
+        {
+          "path": "src/config/multi-agent-surface.ts",
+          "line": 96,
+          "label": "resolveMultiAgentModeByModel"
+        }
+      ]
+    },
+    {
+      "id": "override",
+      "lane": "settings",
+      "col": 3,
+      "type": "security",
+      "label": "Global V2 override",
+      "sublabel": "multi_agent_v2 flag",
+      "sources": [
+        {
+          "path": "src/config/multi-agent-surface.ts",
+          "line": 151,
+          "label": "multiAgentPinsRequireGlobalV2Disabled"
+        }
+      ]
+    },
+    {
+      "id": "compiler",
+      "lane": "requests",
+      "col": 1,
+      "type": "backend",
+      "label": "Plaintext compiler",
+      "sublabel": "now decided per model",
+      "sources": [
+        {
+          "path": "src/server/responses/core-normalize.ts",
+          "line": 216,
+          "end_line": 223,
+          "label": "per-model compile gate"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "write-entry",
+      "from": "command",
+      "to": "entries",
+      "label": "writes entry",
+      "variant": "emphasis"
+    },
+    {
+      "id": "mode-then-entry",
+      "from": "modepass",
+      "to": "entrypass",
+      "variant": "default"
+    },
+    {
+      "id": "entries-to-pass",
+      "from": "entries",
+      "to": "entrypass",
+      "label": "entries",
+      "variant": "emphasis"
+    },
+    {
+      "id": "pin-row",
+      "from": "entrypass",
+      "to": "catalog",
+      "label": "v1 or v2 pin",
+      "variant": "emphasis"
+    },
+    {
+      "id": "catalog-session",
+      "from": "catalog",
+      "to": "session",
+      "label": "read at start",
+      "variant": "emphasis"
+    },
+    {
+      "id": "keep-off",
+      "from": "entries",
+      "to": "override",
+      "label": "v1 entry keeps it off",
+      "variant": "security"
+    },
+    {
+      "id": "override-session",
+      "from": "override",
+      "to": "session",
+      "label": "outranks pins",
+      "variant": "security"
+    },
+    {
+      "id": "plaintext-entry",
+      "from": "entries",
+      "to": "compiler",
+      "label": "v2-plaintext entry",
+      "variant": "dashed",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "What changed",
+      "items": [
+        "A model with an entry takes that surface; every other model follows the mode",
+        "Entries are stamped after the mode pass, so they hold under any mode"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Rules kept",
+      "items": [
+        "A v1 entry needs the global override off: explicit modes turn it off, base mode refuses",
+        "A v2-plaintext entry needs the same acknowledgement as the mode"
+      ]
+    }
+  ]
+}
