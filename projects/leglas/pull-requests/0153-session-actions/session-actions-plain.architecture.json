@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Leglas adds two controls to its tools menu.",
+    "output": "session-actions-plain.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/FredAmartey/leglas.git",
+      "provider": "github",
+      "revision": "a2ae05bbe17381d208460403423fb54af6d3bf4d"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "tools",
+      "type": "frontend",
+      "label": "Leglas tools",
+      "sublabel": "Owner confirms the action",
+      "change": "modified",
+      "sources": [
+        {
+          "path": "packages/shell/src/stage/ToolsPopover.tsx",
+          "line": 236,
+          "end_line": 253
+        },
+        {
+          "path": "packages/shell/src/Shell.tsx",
+          "line": 3421,
+          "end_line": 3437
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "type": "backend",
+      "label": "Checks local access",
+      "sublabel": "Works on this computer",
+      "change": "modified",
+      "sources": [
+        {
+          "path": "packages/server/src/server.ts",
+          "line": 1094,
+          "end_line": 1108
+        },
+        {
+          "path": "packages/server/src/server.ts",
+          "line": 1163,
+          "end_line": 1198
+        },
+        {
+          "path": "packages/server/src/server.ts",
+          "line": 1600,
+          "end_line": 1622
+        }
+      ]
+    },
+    {
+      "id": "shutdown",
+      "type": "backend",
+      "label": "Stops the session",
+      "sublabel": "Also runs from terminal",
+      "change": "modified",
+      "sources": [
+        {
+          "path": "packages/cli/src/bin-start.ts",
+          "line": 54,
+          "end_line": 79
+        },
+        {
+          "path": "packages/cli/src/shutdown.ts",
+          "line": 20,
+          "end_line": 34
+        },
+        {
+          "path": "packages/cli/src/run.ts",
+          "line": 321,
+          "end_line": 333
+        }
+      ]
+    },
+    {
+      "id": "registry",
+      "type": "database",
+      "label": "List of local drafts",
+      "sublabel": "One change at once",
+      "change": "modified",
+      "sources": [
+        {
+          "path": "packages/server/src/config/local-previews.ts",
+          "line": 35,
+          "end_line": 49
+        },
+        {
+          "path": "packages/server/src/config/local-previews.ts",
+          "line": 194,
+          "end_line": 205
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "type": "backend",
+      "label": "Work Leglas started",
+      "sublabel": "Previews, helpers and shares",
+      "change": "modified",
+      "sources": [
+        {
+          "path": "packages/server/src/branches/worktree.ts",
+          "line": 215,
+          "end_line": 248
+        },
+        {
+          "path": "packages/server/src/server.ts",
+          "line": 2822,
+          "end_line": 2846
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "confirm",
+      "from": "tools",
+      "to": "http",
+      "label": "Send confirmed choice",
+      "change": "modified"
+    },
+    {
+      "id": "stop",
+      "from": "http",
+      "to": "shutdown",
+      "label": "End session",
+      "change": "added"
+    },
+    {
+      "id": "delete",
+      "from": "http",
+      "to": "registry",
+      "label": "Remove chosen drafts"
+    },
+    {
+      "id": "cleanup",
+      "from": "shutdown",
+      "to": "resources",
+      "label": "Stop work Leglas started",
+      "change": "modified"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "ELI5",
+      "items": [
+        "Ending Leglas took a terminal command, and clearing drafts in the browser started in the removed list.",
+        "Now you can end the session or choose how many local drafts to clear from the tools menu.",
+        "Ending stops the work Leglas started, and clearing leaves project directions and files in place."
+      ]
+    }
+  ]
+}

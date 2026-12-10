@@ -112,6 +112,7 @@ documents.
 | `0146-coverage-ratchet` | [#146](https://github.com/FredAmartey/leglas/pull/146) |
 | `0147-journeys` | [#147](https://github.com/FredAmartey/leglas/pull/147) |
 | `0148-test-typecheck` | [#148](https://github.com/FredAmartey/leglas/pull/148) |
+| `0153-session-actions` | [#153](https://github.com/FredAmartey/leglas/pull/153) |
 
 Historical links should pin the commit that introduced this batch. Do not
 replace an existing capture in place.
