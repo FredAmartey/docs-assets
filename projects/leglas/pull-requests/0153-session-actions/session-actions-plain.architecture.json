@@ -140,7 +140,7 @@
       "id": "delete",
       "from": "http",
       "to": "registry",
-      "label": "Remove chosen drafts"
+      "label": "Remove confirmed drafts"
     },
     {
       "id": "cleanup",
@@ -156,7 +156,7 @@
       "title": "ELI5",
       "items": [
         "Ending Leglas took a terminal command, and clearing drafts in the browser started in the removed list.",
-        "Now you can end the session or choose how many local drafts to clear from the tools menu.",
+        "The tools menu now lets you end the session or see how many local drafts will be cleared before you confirm.",
         "Ending stops the work Leglas started, and clearing leaves project directions and files in place."
       ]
     }

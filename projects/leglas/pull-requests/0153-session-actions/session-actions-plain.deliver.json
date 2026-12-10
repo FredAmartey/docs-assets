@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "receiptId": "540cf6c1-7f5f-4008-a8e1-bba9bedef26f",
+  "receiptId": "0b561c39-242b-4501-9f84-87cb5402c44b",
   "ok": true,
   "command": "deliver",
   "type": "architecture",
   "input": "session-actions-plain.architecture.json",
   "output": "session-actions-plain.html",
   "specification": {
-    "sha256": "3f55d23ca3a43cba9ab5f6e633ee8215ddc6681cf9a3213132c22f978b6b194a",
-    "bytes": 3933
+    "sha256": "aedcd10655db79ca797138525140e59db68bc58a9379ee9f3b7b9b7085607e15",
+    "bytes": 3955
   },
   "artifact": {
-    "sha256": "cc0b03e8d358b9aec995fb3a14009f213d173a91020403656625cac6c8a787bc",
-    "bytes": 945996
+    "sha256": "5f6100caa51d69b12593f444cf1feeac0eeb7841fedd8329b9a05a3035402cca",
+    "bytes": 946083
   },
   "validation": {
     "checksPassed": 9,

@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "540cf6c1-7f5f-4008-a8e1-bba9bedef26f",
+  "deliveryReceiptId": "0b561c39-242b-4501-9f84-87cb5402c44b",
   "artifact": {
     "path": "session-actions-plain.html",
-    "sha256": "cc0b03e8d358b9aec995fb3a14009f213d173a91020403656625cac6c8a787bc",
-    "bytes": 945996
+    "sha256": "5f6100caa51d69b12593f444cf1feeac0eeb7841fedd8329b9a05a3035402cca",
+    "bytes": 946083
   },
   "state": {
     "detail": "read",
@@ -1001,23 +1001,23 @@
         "file": "session-actions-plain.visual-check.html"
       },
       {
-        "sha256": "8b6dcf845454a6c3eba3d2fbb23a9fa93d3d166ffb609673e7d0828c87e4e630",
-        "bytes": 99875,
+        "sha256": "4fe31b5386570d5186dd3661bfa9a73a08ed305f5d594bc6b5ed6a804a7085f4",
+        "bytes": 100217,
         "file": "session-actions-plain.visual-check.1440x900.light.png"
       },
       {
-        "sha256": "a07eab2c2bb5dc5db2e670c1f355e0079e2f73efcdc57110c9ca92e1e7835576",
-        "bytes": 101761,
+        "sha256": "4bd85df3a7630780e38f960e5abebd295d41ecdb8a2df20014754fd4f3eab550",
+        "bytes": 102057,
         "file": "session-actions-plain.visual-check.1440x900.dark.png"
       },
       {
-        "sha256": "5f86eefd092a54cb4d00ccde0d972d9314e4ad1337e8fecd3693079babada357",
-        "bytes": 120073,
+        "sha256": "d761a78301bd51f00f9d37c05509dbd81911e2d321e549bf61554a944b568df8",
+        "bytes": 120328,
         "file": "session-actions-plain.visual-check.2048x1320.light.png"
       },
       {
-        "sha256": "fe70bf161535ad8798e0a2f6d1b79ab3b90a635d2bffc012b551c3197366a4da",
-        "bytes": 122022,
+        "sha256": "f2b3245c9bbdd9bd17ec5f263861256ca034f787c0d46778b90d619972308a6a",
+        "bytes": 122221,
         "file": "session-actions-plain.visual-check.2048x1320.dark.png"
       }
     ]
