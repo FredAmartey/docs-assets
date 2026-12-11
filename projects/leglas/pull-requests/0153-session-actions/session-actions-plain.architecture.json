@@ -8,7 +8,7 @@
     "repository": {
       "url": "https://github.com/FredAmartey/leglas.git",
       "provider": "github",
-      "revision": "e2008e177e848aaf159fda0748441160a7526f0b"
+      "revision": "f766efa45b331d911beaec3ab5d9223da9a89495"
     }
   },
   "layout": {
@@ -35,7 +35,7 @@
         {
           "path": "packages/shell/src/useShellState.ts",
           "line": 384,
-          "end_line": 419
+          "end_line": 429
         }
       ]
     },
@@ -48,18 +48,18 @@
       "sources": [
         {
           "path": "packages/server/src/server.ts",
-          "line": 1105,
-          "end_line": 1114
+          "line": 1107,
+          "end_line": 1116
         },
         {
           "path": "packages/server/src/server.ts",
-          "line": 1164,
-          "end_line": 1211
+          "line": 1170,
+          "end_line": 1217
         },
         {
           "path": "packages/server/src/server.ts",
-          "line": 1566,
-          "end_line": 1590
+          "line": 1575,
+          "end_line": 1594
         }
       ]
     },
@@ -101,13 +101,13 @@
         },
         {
           "path": "packages/server/src/config/local-previews.ts",
-          "line": 194,
-          "end_line": 205
+          "line": 200,
+          "end_line": 242
         },
         {
           "path": "packages/server/src/server.ts",
-          "line": 983,
-          "end_line": 1007
+          "line": 985,
+          "end_line": 1013
         }
       ]
     },
@@ -125,8 +125,8 @@
         },
         {
           "path": "packages/server/src/server.ts",
-          "line": 2788,
-          "end_line": 2812
+          "line": 2790,
+          "end_line": 2814
         }
       ]
     }

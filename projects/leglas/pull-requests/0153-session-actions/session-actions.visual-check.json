@@ -6,10 +6,10 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "08930a43-08a7-4af2-9caa-3c442073aa89",
+  "deliveryReceiptId": "ed1544f0-ca10-489b-8b60-75c97a628915",
   "artifact": {
     "path": "session-actions.html",
-    "sha256": "9f9eca3f209b23c1c152021b67ecfb82439757e8dc44c53111c50a39da44f7e5",
+    "sha256": "21db0eee73d08dcf6eed40ae39e066593b18454e0c0ccb6976eefefa819ca1a8",
     "bytes": 946572
   },
   "state": {
