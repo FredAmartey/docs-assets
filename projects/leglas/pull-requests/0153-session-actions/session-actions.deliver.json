@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "receiptId": "bcee48a3-46cf-4e66-b613-d1b50e921ef5",
+  "receiptId": "08930a43-08a7-4af2-9caa-3c442073aa89",
   "ok": true,
   "command": "deliver",
   "type": "architecture",
   "input": "session-actions.architecture.json",
   "output": "session-actions.html",
   "specification": {
-    "sha256": "5465e16a8e6586c200fafe63dd12bd6fdb1d2531a8eece132a7c3fe13d18ce48",
-    "bytes": 3989
+    "sha256": "b1aa345e92bb4d6fc34944a30e1b2fe9744698a7099ee290a83a35a715c74ce8",
+    "bytes": 4238
   },
   "artifact": {
-    "sha256": "708015ce11bd0e77aa49bf03d0bd9bfd134a73888d29278038ef9295ee798e3b",
-    "bytes": 946160
+    "sha256": "9f9eca3f209b23c1c152021b67ecfb82439757e8dc44c53111c50a39da44f7e5",
+    "bytes": 946572
   },
   "validation": {
     "checksPassed": 9,
@@ -25,8 +25,8 @@
   "evidence": {
     "verified": true,
     "repository": "https://github.com/FredAmartey/leglas",
-    "revision": "a2ae05bbe17381d208460403423fb54af6d3bf4d",
-    "references": 12
+    "revision": "e2008e177e848aaf159fda0748441160a7526f0b",
+    "references": 14
   },
   "update": {
     "status": "unavailable",
