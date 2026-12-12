@@ -8,7 +8,7 @@
     "repository": {
       "url": "https://github.com/FredAmartey/leglas.git",
       "provider": "github",
-      "revision": "b5fd5a8469a3b25f171480a5c22c373bbb14ff5b"
+      "revision": "ae036449ee2870edb51c5d009e49f312200b9292"
     }
   },
   "layout": {
@@ -28,8 +28,8 @@
         },
         {
           "path": "packages/server/src/branches/worktree.ts",
-          "line": 266,
-          "end_line": 292
+          "line": 268,
+          "end_line": 294
         }
       ],
       "change": "modified"
@@ -42,8 +42,8 @@
       "sources": [
         {
           "path": "packages/server/src/branches/windows-preview.ts",
-          "line": 51,
-          "end_line": 75
+          "line": 52,
+          "end_line": 79
         }
       ],
       "change": "added"
@@ -70,8 +70,8 @@
       "sources": [
         {
           "path": "packages/server/src/branches/windows-preview.ts",
-          "line": 51,
-          "end_line": 57
+          "line": 52,
+          "end_line": 58
         }
       ],
       "change": "added"
@@ -84,8 +84,8 @@
       "sources": [
         {
           "path": "packages/server/src/branches/windows-preview.ts",
-          "line": 75,
-          "end_line": 87
+          "line": 80,
+          "end_line": 89
         }
       ]
     }

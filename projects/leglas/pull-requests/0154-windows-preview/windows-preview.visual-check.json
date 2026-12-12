@@ -6,10 +6,10 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "4c4bc4c5-9224-4a3d-a888-e566583fe457",
+  "deliveryReceiptId": "694165eb-4cb8-4cbf-a89d-56ba68aab1a7",
   "artifact": {
     "path": "windows-preview.html",
-    "sha256": "8a0ea0d96df528726356ef4c181d3befd641645e397f8302aa2f85db06024560",
+    "sha256": "4a6906e544c6ea2ad3ac560f4eb9ddbef7f232e637136fe6db56bf0d93665258",
     "bytes": 944093
   },
   "state": {
@@ -1006,7 +1006,7 @@
         "file": "windows-preview.visual-check.1440x900.light.png"
       },
       {
-        "sha256": "3ee7c1d640e1d526799fbc4848f6a902860302592670d643998a3befb8fcc3d1",
+        "sha256": "5247bcc650609f067f06b3d1f520bffd2efe3830ecc2ab1d62073129c5598417",
         "bytes": 94847,
         "file": "windows-preview.visual-check.1440x900.dark.png"
       },

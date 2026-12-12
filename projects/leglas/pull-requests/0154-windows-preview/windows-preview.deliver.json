@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "4c4bc4c5-9224-4a3d-a888-e566583fe457",
+  "receiptId": "694165eb-4cb8-4cbf-a89d-56ba68aab1a7",
   "ok": true,
   "command": "deliver",
   "type": "architecture",
   "input": "windows-preview.architecture.json",
   "output": "windows-preview.html",
   "specification": {
-    "sha256": "2090d10ec8644900d749dbf5ccd56d909f7a4901024c4799e1cfea3b2ba96e8d",
+    "sha256": "2b620b778e805429a83aa72ccd5dc0ae88038e862780ab333d54e4c9ab16a2bb",
     "bytes": 3127
   },
   "artifact": {
-    "sha256": "8a0ea0d96df528726356ef4c181d3befd641645e397f8302aa2f85db06024560",
+    "sha256": "4a6906e544c6ea2ad3ac560f4eb9ddbef7f232e637136fe6db56bf0d93665258",
     "bytes": 944093
   },
   "validation": {
@@ -25,7 +25,7 @@
   "evidence": {
     "verified": true,
     "repository": "https://github.com/FredAmartey/leglas",
-    "revision": "b5fd5a8469a3b25f171480a5c22c373bbb14ff5b",
+    "revision": "ae036449ee2870edb51c5d009e49f312200b9292",
     "references": 6
   },
   "update": {
