@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "4c4bc4c5-9224-4a3d-a888-e566583fe457",
+  "ok": true,
+  "command": "deliver",
+  "type": "architecture",
+  "input": "windows-preview.architecture.json",
+  "output": "windows-preview.html",
+  "specification": {
+    "sha256": "2090d10ec8644900d749dbf5ccd56d909f7a4901024c4799e1cfea3b2ba96e8d",
+    "bytes": 3127
+  },
+  "artifact": {
+    "sha256": "8a0ea0d96df528726356ef4c181d3befd641645e397f8302aa2f85db06024560",
+    "bytes": 944093
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  },
+  "evidence": {
+    "verified": true,
+    "repository": "https://github.com/FredAmartey/leglas",
+    "revision": "b5fd5a8469a3b25f171480a5c22c373bbb14ff5b",
+    "references": 6
+  },
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "disabled"
+  }
+}

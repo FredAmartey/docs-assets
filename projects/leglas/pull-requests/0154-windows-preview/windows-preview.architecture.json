@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Windows preview ownership",
+    "output": "windows-preview.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/FredAmartey/leglas.git",
+      "provider": "github",
+      "revision": "b5fd5a8469a3b25f171480a5c22c373bbb14ff5b"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "session",
+      "type": "backend",
+      "label": "Preview lifecycle",
+      "sublabel": "Start or stop",
+      "sources": [
+        {
+          "path": "packages/server/src/branches/worktree.ts",
+          "line": 197,
+          "end_line": 228
+        },
+        {
+          "path": "packages/server/src/branches/worktree.ts",
+          "line": 266,
+          "end_line": 292
+        }
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "helper",
+      "type": "backend",
+      "label": "PowerShell helper",
+      "sublabel": "Owns the job handle",
+      "sources": [
+        {
+          "path": "packages/server/src/branches/windows-preview.ts",
+          "line": 51,
+          "end_line": 75
+        }
+      ],
+      "change": "added"
+    },
+    {
+      "id": "old",
+      "type": "backend",
+      "label": "Shell fallback",
+      "sublabel": "No job available",
+      "sources": [
+        {
+          "path": "packages/server/src/branches/worktree.ts",
+          "line": 214,
+          "end_line": 228
+        }
+      ],
+      "change": "modified"
+    },
+    {
+      "id": "job",
+      "type": "backend",
+      "label": "Windows Job Object",
+      "sublabel": "Kill on close",
+      "sources": [
+        {
+          "path": "packages/server/src/branches/windows-preview.ts",
+          "line": 51,
+          "end_line": 57
+        }
+      ],
+      "change": "added"
+    },
+    {
+      "id": "server",
+      "type": "backend",
+      "label": "Detached dev server",
+      "sublabel": "Survives launcher exit",
+      "sources": [
+        {
+          "path": "packages/server/src/branches/windows-preview.ts",
+          "line": 75,
+          "end_line": 87
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "session-helper",
+      "from": "session",
+      "to": "helper",
+      "label": "Start helper",
+      "change": "added"
+    },
+    {
+      "id": "session-old",
+      "from": "session",
+      "to": "old",
+      "label": "If setup fails",
+      "change": "modified"
+    },
+    {
+      "id": "helper-job",
+      "from": "helper",
+      "to": "job",
+      "label": "Join before launch",
+      "change": "added"
+    },
+    {
+      "id": "job-server",
+      "from": "job",
+      "to": "server",
+      "label": "Stop on close",
+      "change": "added"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Managed previews",
+      "items": [
+        "On Windows a detached server could outlive its launcher and escape cleanup.",
+        "The helper joins a Job Object before running the command and holds its only handle.",
+        "Ending the session closes the job, so Windows stops the preview even after the launcher exits."
+      ]
+    }
+  ]
+}
