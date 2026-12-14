@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Leglas installs five patched releases",
+    "output": "deps-plain.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/FredAmartey/leglas.git",
+      "provider": "github",
+      "revision": "09b2b28649fa5ebd118143f705123c65e9712f46"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "lock",
+      "type": "backend",
+      "label": "Leglas install list",
+      "sublabel": "Fixes package versions",
+      "sources": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 1,
+          "end_line": 5
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "type": "backend",
+      "label": "Web request tools",
+      "sublabel": "Read requests and addresses",
+      "change": "modified",
+      "sources": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 1374,
+          "end_line": 1376
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 2038,
+          "end_line": 2040
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "type": "backend",
+      "label": "Source maps",
+      "sublabel": "Trace errors to source",
+      "change": "modified",
+      "sources": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 2153,
+          "end_line": 2155
+        }
+      ]
+    },
+    {
+      "id": "vite",
+      "type": "backend",
+      "label": "Build and test tools",
+      "sublabel": "Keep both release lines",
+      "change": "modified",
+      "sources": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 2286,
+          "end_line": 2288
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 2326,
+          "end_line": 2328
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "lock-requests",
+      "from": "lock",
+      "to": "requests",
+      "label": "Selects releases",
+      "change": "modified"
+    },
+    {
+      "id": "lock-source",
+      "from": "lock",
+      "to": "source",
+      "label": "Selects releases",
+      "change": "modified"
+    },
+    {
+      "id": "lock-vite",
+      "from": "lock",
+      "to": "vite",
+      "label": "Selects releases",
+      "change": "modified"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "ELI5",
+      "items": [
+        "Leglas installed five releases with known security issues.",
+        "It now installs patched releases for web requests, source maps and build tools.",
+        "The app and tests keep their existing major versions."
+      ]
+    }
+  ]
+}

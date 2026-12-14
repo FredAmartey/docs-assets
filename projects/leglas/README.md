@@ -116,6 +116,7 @@ documents.
 | `0154-windows-preview` | [#154](https://github.com/FredAmartey/leglas/pull/154) |
 | `0155-cross-spawn` | [#155](https://github.com/FredAmartey/leglas/pull/155) |
 | `0156-comments` | [#156](https://github.com/FredAmartey/leglas/pull/156) |
+| `0157-deps` | [#157](https://github.com/FredAmartey/leglas/pull/157) |
 
 Historical links should pin the commit that introduced this batch. Do not
 replace an existing capture in place.
