@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Oxlint rejects prose comments in source files",
+    "output": "comments.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/FredAmartey/leglas.git",
+      "provider": "github",
+      "revision": "816da1d34e0e95c5a7af3b896cd4d2434ab2fb93"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "job",
+      "type": "backend",
+      "label": "GitHub Actions",
+      "sublabel": "pnpm lint",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "type": "backend",
+      "label": "Oxlint plugin",
+      "sublabel": "no-prose-comments",
+      "sources": [
+        {
+          "path": ".oxlintrc.json",
+          "line": 22
+        }
+      ],
+      "change": "added"
+    },
+    {
+      "id": "result",
+      "type": "backend",
+      "label": "Lint error",
+      "sublabel": "File and line number",
+      "sources": [
+        {
+          "path": "tools/oxlint/comments.ts",
+          "line": 74
+        }
+      ],
+      "change": "added"
+    }
+  ],
+  "connections": [
+    {
+      "id": "job-rule",
+      "from": "job",
+      "to": "rule",
+      "label": "Runs Oxlint",
+      "change": "added"
+    },
+    {
+      "id": "rule-result",
+      "from": "rule",
+      "to": "result",
+      "label": "Reports prose",
+      "change": "added"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Lint on pull requests",
+      "items": [
+        "CI had no rule against prose comments.",
+        "Oxlint now reports them in JavaScript and TypeScript while allowing directives, safety notes and API documentation.",
+        "The same check runs locally and on pull requests."
+      ]
+    }
+  ]
+}

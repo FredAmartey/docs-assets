@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Project checks now reject prose comments",
+    "output": "comments-plain.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/FredAmartey/leglas.git",
+      "provider": "github",
+      "revision": "816da1d34e0e95c5a7af3b896cd4d2434ab2fb93"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "job",
+      "type": "backend",
+      "label": "Project checks",
+      "sublabel": "Run on pull requests",
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "type": "backend",
+      "label": "Comment rule",
+      "sublabel": "Checks each comment",
+      "sources": [
+        {
+          "path": ".oxlintrc.json",
+          "line": 22
+        }
+      ],
+      "change": "added"
+    },
+    {
+      "id": "result",
+      "type": "backend",
+      "label": "Lint failure",
+      "sublabel": "Reports the offending line",
+      "sources": [
+        {
+          "path": "tools/oxlint/comments.ts",
+          "line": 74
+        }
+      ],
+      "change": "added"
+    }
+  ],
+  "connections": [
+    {
+      "id": "job-rule",
+      "from": "job",
+      "to": "rule",
+      "label": "Checks content",
+      "change": "added"
+    },
+    {
+      "id": "rule-result",
+      "from": "rule",
+      "to": "result",
+      "label": "Flags prose",
+      "change": "added"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "ELI5",
+      "items": [
+        "Project checks used to accept prose comments.",
+        "They now report the file and line while allowing required notes.",
+        "Contributors can fix the comment before merging."
+      ]
+    }
+  ]
+}
