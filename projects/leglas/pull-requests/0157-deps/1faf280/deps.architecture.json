@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Leglas updates the packages behind five alerts",
+    "output": "deps.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/FredAmartey/leglas.git",
+      "provider": "github",
+      "revision": "1faf280d5639a171e44501de72d78b7edbb21b46"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "lock",
+      "type": "backend",
+      "label": "pnpm-lock.yaml",
+      "sublabel": "Leglas workspace",
+      "sources": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 1,
+          "end_line": 5
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "type": "backend",
+      "label": "HTTP middleware",
+      "sublabel": "body-parser, proxy-addr and qs",
+      "change": "modified",
+      "sources": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 1374,
+          "end_line": 1376
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 2038,
+          "end_line": 2040
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 2042,
+          "end_line": 2044
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "type": "backend",
+      "label": "source-map-js",
+      "sublabel": "1.3.0",
+      "change": "modified",
+      "sources": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 2153,
+          "end_line": 2155
+        }
+      ]
+    },
+    {
+      "id": "vite",
+      "type": "backend",
+      "label": "Vite",
+      "sublabel": "7.3.8 and 8.1.6",
+      "change": "modified",
+      "sources": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 2286,
+          "end_line": 2288
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 2326,
+          "end_line": 2328
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "lock-requests",
+      "from": "lock",
+      "to": "requests",
+      "label": "Pins",
+      "change": "modified"
+    },
+    {
+      "id": "lock-source",
+      "from": "lock",
+      "to": "source",
+      "label": "Pins",
+      "change": "modified"
+    },
+    {
+      "id": "lock-vite",
+      "from": "lock",
+      "to": "vite",
+      "label": "Pins",
+      "change": "modified"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Dependency update",
+      "items": [
+        "The lockfile selected five versions flagged by Dependabot.",
+        "It now selects patched versions of body-parser, proxy-addr, source-map-js and both Vite lines.",
+        "The updated parser uses qs 6.16.3 to meet its minimum version."
+      ]
+    }
+  ]
+}
