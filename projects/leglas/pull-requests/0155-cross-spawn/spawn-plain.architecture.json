@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Leglas now installs the patched helper",
+    "output": "spawn-plain.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/FredAmartey/leglas.git",
+      "provider": "github",
+      "revision": "b6be8a14ca41bb982c93e1e2b8c6aadf7c64a390"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "server",
+      "type": "backend",
+      "label": "Leglas tools",
+      "sublabel": "Serve agent requests",
+      "sources": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 67,
+          "end_line": 71
+        }
+      ]
+    },
+    {
+      "id": "sdk",
+      "type": "backend",
+      "label": "Tool connection library",
+      "sublabel": "Same release",
+      "sources": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 2813,
+          "end_line": 2820
+        }
+      ]
+    },
+    {
+      "id": "launcher",
+      "type": "backend",
+      "label": "Program launcher",
+      "sublabel": "Patched release",
+      "change": "modified",
+      "sources": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 1458,
+          "end_line": 1460
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 3395,
+          "end_line": 3399
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "server-sdk",
+      "from": "server",
+      "to": "sdk",
+      "label": "Uses library"
+    },
+    {
+      "id": "sdk-launcher",
+      "from": "sdk",
+      "to": "launcher",
+      "label": "Uses launcher",
+      "change": "modified"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "ELI5",
+      "items": [
+        "Leglas installed an older program launcher.",
+        "It now installs the patched release.",
+        "This fixes the reported Windows problem."
+      ]
+    }
+  ]
+}

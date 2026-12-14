@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Leglas locks cross-spawn to 7.1.2",
+    "output": "spawn.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/FredAmartey/leglas.git",
+      "provider": "github",
+      "revision": "b6be8a14ca41bb982c93e1e2b8c6aadf7c64a390"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "server",
+      "type": "backend",
+      "label": "Leglas MCP server",
+      "sublabel": "packages/mcp",
+      "sources": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 67,
+          "end_line": 71
+        }
+      ]
+    },
+    {
+      "id": "sdk",
+      "type": "backend",
+      "label": "MCP SDK",
+      "sublabel": "1.32.0 unchanged",
+      "sources": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 2813,
+          "end_line": 2820
+        }
+      ]
+    },
+    {
+      "id": "launcher",
+      "type": "backend",
+      "label": "cross-spawn",
+      "sublabel": "7.0.6 to 7.1.2",
+      "change": "modified",
+      "sources": [
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 1458,
+          "end_line": 1460
+        },
+        {
+          "path": "pnpm-lock.yaml",
+          "line": 3395,
+          "end_line": 3399
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "server-sdk",
+      "from": "server",
+      "to": "sdk",
+      "label": "Depends on"
+    },
+    {
+      "id": "sdk-launcher",
+      "from": "sdk",
+      "to": "launcher",
+      "label": "Resolves to",
+      "change": "modified"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Dependency update",
+      "items": [
+        "The lockfile selected cross-spawn 7.0.6 for the MCP SDK.",
+        "It now selects 7.1.2 within the SDK’s existing range.",
+        "This fixes the reported Windows issue for installs using this lockfile."
+      ]
+    }
+  ]
+}
