@@ -1,0 +1,158 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Only one agent edits your project at a time",
+  "quality_profile": "showcase",
+  "output": "plain.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "watch",
+   "label": "The watcher you started"
+  },
+  {
+   "id": "server",
+   "label": "Your project's Leglas"
+  },
+  {
+   "id": "others",
+   "label": "Other agents"
+  }
+ ],
+ "mainPath": [
+  "find",
+  "beat",
+  "claim",
+  "run"
+ ],
+ "nodes": [
+  {
+   "id": "find",
+   "lane": "watch",
+   "col": 0,
+   "type": "frontend",
+   "label": "Finds your project's Leglas",
+   "sublabel": "whatever port it uses",
+   "width": 178,
+   "change": "modified"
+  },
+  {
+   "id": "wait",
+   "lane": "watch",
+   "col": 1,
+   "type": "frontend",
+   "label": "Waits and asks again",
+   "sublabel": "never starts a second",
+   "width": 178,
+   "change": "added"
+  },
+  {
+   "id": "run",
+   "lane": "watch",
+   "col": 3,
+   "type": "frontend",
+   "label": "Starts one agent",
+   "sublabel": "on your change",
+   "width": 178
+  },
+  {
+   "id": "beat",
+   "lane": "server",
+   "col": 1,
+   "type": "backend",
+   "label": "Says if one works",
+   "sublabel": "asked before each change",
+   "width": 178,
+   "change": "modified"
+  },
+  {
+   "id": "claim",
+   "lane": "server",
+   "col": 2,
+   "type": "backend",
+   "label": "Reserves your change",
+   "sublabel": "only if still waiting",
+   "width": 178,
+   "change": "modified"
+  },
+  {
+   "id": "skip",
+   "lane": "server",
+   "col": 3,
+   "type": "cloud",
+   "label": "Leaves it alone",
+   "sublabel": "taken or cancelled already",
+   "width": 178
+  },
+  {
+   "id": "runner",
+   "lane": "others",
+   "col": 1,
+   "type": "external",
+   "label": "Another agent is here",
+   "sublabel": "in Leglas or elsewhere",
+   "width": 178,
+   "change": "modified"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "find",
+   "to": "beat",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e2",
+   "from": "beat",
+   "to": "wait",
+   "variant": "dashed",
+   "label": "yes, one is",
+   "change": "added"
+  },
+  {
+   "id": "e3",
+   "from": "beat",
+   "to": "claim",
+   "variant": "emphasis",
+   "label": "no, go ahead"
+  },
+  {
+   "id": "e4",
+   "from": "claim",
+   "to": "run",
+   "variant": "emphasis",
+   "label": "reserved"
+  },
+  {
+   "id": "e5",
+   "from": "claim",
+   "to": "skip",
+   "variant": "dashed",
+   "label": "not waiting",
+   "change": "modified"
+  },
+  {
+   "id": "e6",
+   "from": "runner",
+   "to": "beat",
+   "variant": "dashed",
+   "change": "added"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "ELI5",
+   "items": [
+    "Before, starting the watcher in your terminal while another agent was working could put two agents on your project, and with two projects open they could report to the wrong one.",
+    "Now the watcher finds your project's own Leglas, asks whether someone is already working and reserves a change before touching it.",
+    "Two agents editing the same files can undo each other's work, and a change you cancelled now stays cancelled."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Stopping a share always closes its public link",
+  "quality_profile": "showcase",
+  "output": "plain.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "you",
+   "label": "What you press"
+  },
+  {
+   "id": "rotate",
+   "label": "Replacing the link"
+  },
+  {
+   "id": "end",
+   "label": "When you stop"
+  }
+ ],
+ "mainPath": [
+  "press",
+  "join",
+  "close",
+  "check",
+  "open"
+ ],
+ "nodes": [
+  {
+   "id": "press",
+   "lane": "you",
+   "col": 0,
+   "type": "frontend",
+   "label": "You replace the link",
+   "sublabel": "once, or twice quickly",
+   "width": 178
+  },
+  {
+   "id": "stop",
+   "lane": "you",
+   "col": 2,
+   "type": "frontend",
+   "label": "You stop sharing",
+   "sublabel": "at any moment",
+   "width": 178
+  },
+  {
+   "id": "join",
+   "lane": "rotate",
+   "col": 0,
+   "type": "backend",
+   "label": "Joins one already running",
+   "sublabel": "two clicks, one link",
+   "width": 178,
+   "change": "added"
+  },
+  {
+   "id": "close",
+   "lane": "rotate",
+   "col": 1,
+   "type": "backend",
+   "label": "Closes the old tunnel",
+   "sublabel": "even one still opening",
+   "width": 178,
+   "change": "modified"
+  },
+  {
+   "id": "check",
+   "lane": "rotate",
+   "col": 2,
+   "type": "backend",
+   "label": "Are you still sharing?",
+   "sublabel": "asked after the wait",
+   "width": 178,
+   "change": "modified"
+  },
+  {
+   "id": "open",
+   "lane": "rotate",
+   "col": 3,
+   "type": "cloud",
+   "label": "Opens one new tunnel",
+   "sublabel": "stopping can close it",
+   "width": 178
+  },
+  {
+   "id": "ended",
+   "lane": "end",
+   "col": 2,
+   "type": "cloud",
+   "label": "No new tunnel",
+   "sublabel": "nothing stays open",
+   "width": 178,
+   "change": "modified"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "press",
+   "to": "join",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e2",
+   "from": "join",
+   "to": "close",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "close",
+   "to": "check",
+   "variant": "emphasis",
+   "label": "closed"
+  },
+  {
+   "id": "e4",
+   "from": "stop",
+   "to": "check",
+   "variant": "dashed",
+   "change": "added"
+  },
+  {
+   "id": "e5",
+   "from": "check",
+   "to": "open",
+   "variant": "emphasis",
+   "label": "yes"
+  },
+  {
+   "id": "e6",
+   "from": "check",
+   "to": "ended",
+   "variant": "dashed",
+   "label": "no",
+   "change": "modified"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "ELI5",
+   "items": [
+    "Before, pressing stop while the link was being replaced, or replacing it twice in quick succession, could leave a public link open after the share had ended.",
+    "Now Leglas checks again that you are still sharing before it opens a new one, and two quick clicks count as one.",
+    "When you stop sharing, people outside should lose access, and now they do."
+   ]
+  }
+ ]
+}

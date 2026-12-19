@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "plain.workflow.json",
+    "sha256": "5f777fca8d7e9aac6e53f25b8f702d0bd89cc9605731cf9bdc4ec3145619781c",
+    "bytes": 3053
+  },
+  "artifact": {
+    "path": "plain.html",
+    "sha256": "7f0677dd3b8e4773afdf54fa09e169acaef304dd7d26df1a128283be66309a87",
+    "bytes": 938528
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "r-plain/plain.finalize.json",
+    "summaryReceipt": "r-plain/plain.finalize-summary.json",
+    "browserCheckReceipt": "r-plain/plain.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2566,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

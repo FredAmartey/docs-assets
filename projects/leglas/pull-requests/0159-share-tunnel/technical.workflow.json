@@ -1,0 +1,155 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Replacing a link checks again before it opens a tunnel",
+  "quality_profile": "showcase",
+  "output": "technical.html",
+  "legend": {
+   "mode": "hidden"
+  }
+ },
+ "lanes": [
+  {
+   "id": "you",
+   "label": "What you press"
+  },
+  {
+   "id": "rotate",
+   "label": "rotate()"
+  },
+  {
+   "id": "end",
+   "label": "When the share is ending"
+  }
+ ],
+ "mainPath": [
+  "press",
+  "join",
+  "close",
+  "check",
+  "open"
+ ],
+ "nodes": [
+  {
+   "id": "press",
+   "lane": "you",
+   "col": 0,
+   "type": "frontend",
+   "label": "Replace the link",
+   "sublabel": "once, or twice quickly",
+   "width": 178
+  },
+  {
+   "id": "stop",
+   "lane": "you",
+   "col": 2,
+   "type": "frontend",
+   "label": "Stop sharing",
+   "sublabel": "sets stopPromise",
+   "width": 178
+  },
+  {
+   "id": "join",
+   "lane": "rotate",
+   "col": 0,
+   "type": "backend",
+   "label": "Join a running replace",
+   "sublabel": "both callers get one link",
+   "width": 178,
+   "change": "added"
+  },
+  {
+   "id": "close",
+   "lane": "rotate",
+   "col": 1,
+   "type": "backend",
+   "label": "Stop the old tunnel",
+   "sublabel": "and cancel a pending launch",
+   "width": 178,
+   "change": "modified"
+  },
+  {
+   "id": "check",
+   "lane": "rotate",
+   "col": 2,
+   "type": "backend",
+   "label": "Still the active share?",
+   "sublabel": "and no stop under way",
+   "width": 178,
+   "change": "modified"
+  },
+  {
+   "id": "open",
+   "lane": "rotate",
+   "col": 3,
+   "type": "cloud",
+   "label": "Open one new tunnel",
+   "sublabel": "stop can reach it",
+   "width": 178
+  },
+  {
+   "id": "ended",
+   "lane": "end",
+   "col": 2,
+   "type": "cloud",
+   "label": "No new tunnel",
+   "sublabel": "returns 404",
+   "width": 178,
+   "change": "modified"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "press",
+   "to": "join",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e2",
+   "from": "join",
+   "to": "close",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "close",
+   "to": "check",
+   "variant": "emphasis",
+   "label": "closed"
+  },
+  {
+   "id": "e4",
+   "from": "stop",
+   "to": "check",
+   "variant": "dashed",
+   "change": "added"
+  },
+  {
+   "id": "e5",
+   "from": "check",
+   "to": "open",
+   "variant": "emphasis",
+   "label": "yes"
+  },
+  {
+   "id": "e6",
+   "from": "check",
+   "to": "ended",
+   "variant": "dashed",
+   "label": "no",
+   "change": "modified"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Before and after",
+   "items": [
+    "Before: a stop during the wait for the old tunnel was missed, and two replaces at once each opened a tunnel while only one was remembered.",
+    "Also: a replace before the first tunnel opened left that launch scheduled, so two opened."
+   ]
+  }
+ ]
+}
