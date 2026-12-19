@@ -1,0 +1,105 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Share links refuse Vite module ids that carry code",
+  "locale": "en",
+  "output": "share.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "7e30af02d7783677d03ce0869f31286da0ec688f"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "viewer",
+   "type": "frontend",
+   "label": "Viewer",
+   "sublabel": "Sends GET with a link cookie",
+   "sources": [
+    {
+     "path": "packages/server/src/share/share.ts",
+     "line": 1043
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "type": "security",
+   "label": "isDevControlRequest",
+   "sublabel": "Share listener's route check",
+   "sources": [
+    {
+     "path": "packages/server/src/share/share.ts",
+     "line": 354
+    },
+    {
+     "path": "packages/server/src/share/share.ts",
+     "line": 336
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "refused",
+   "type": "external",
+   "label": "403",
+   "sublabel": "Not available to viewers",
+   "sources": [
+    {
+     "path": "packages/server/src/share/share.ts",
+     "line": 1057
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "vite",
+   "type": "external",
+   "label": "User's dev server",
+   "sublabel": "Older Vite is affected",
+   "sources": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 97
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "a",
+   "from": "viewer",
+   "to": "guard",
+   "label": "GET"
+  },
+  {
+   "id": "b",
+   "from": "guard",
+   "to": "refused",
+   "label": "Backtick or ${ in /@id/",
+   "change": "modified"
+  },
+  {
+   "id": "c",
+   "from": "guard",
+   "to": "vite",
+   "label": "Other urls, unchanged"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "What is checked",
+   "items": [
+    "The url is decoded and stripped of t= timestamps the way Vite does it, then refused if an /@id/ id holds a backtick or ${.",
+    "Applies to both reaches, before the allowed list is read."
+   ]
+  }
+ ]
+}

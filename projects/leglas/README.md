@@ -118,6 +118,7 @@ documents.
 | `0156-comments` | [#156](https://github.com/FredAmartey/leglas/pull/156) |
 | `0157-deps` (latest `0157-deps/1faf280`) | [#157](https://github.com/FredAmartey/leglas/pull/157) |
 | `0161-deps` | [#161](https://github.com/FredAmartey/leglas/pull/161) |
+| `0162-share-vite-modules` | [#162](https://github.com/FredAmartey/leglas/pull/162) |
 
 Historical links should pin the commit that introduced this batch. Do not
 replace an existing capture in place.

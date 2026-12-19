@@ -1,0 +1,106 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Share links now turn away requests carrying code",
+  "locale": "en",
+  "output": "share-plain.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "7e30af02d7783677d03ce0869f31286da0ec688f"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "viewer",
+   "type": "frontend",
+   "label": "Someone with your link",
+   "sublabel": "Opens what you shared",
+   "sources": [
+    {
+     "path": "packages/server/src/share/share.ts",
+     "line": 1043
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "type": "security",
+   "label": "Leglas safety check",
+   "sublabel": "Now looks for hidden code",
+   "sources": [
+    {
+     "path": "packages/server/src/share/share.ts",
+     "line": 354
+    },
+    {
+     "path": "packages/server/src/share/share.ts",
+     "line": 336
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "refused",
+   "type": "external",
+   "label": "Turned away",
+   "sublabel": "Never reaches your app",
+   "sources": [
+    {
+     "path": "packages/server/src/share/share.ts",
+     "line": 1057
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "vite",
+   "type": "external",
+   "label": "Your running app",
+   "sublabel": "Old build tools are affected",
+   "sources": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 97
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "a",
+   "from": "viewer",
+   "to": "guard",
+   "label": "Asks for a page"
+  },
+  {
+   "id": "b",
+   "from": "guard",
+   "to": "refused",
+   "label": "Address carries code",
+   "change": "modified"
+  },
+  {
+   "id": "c",
+   "from": "guard",
+   "to": "vite",
+   "label": "Any other address"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "ELI5",
+   "items": [
+    "Before, someone with your share link could ask an app on an older Vite for an address with code hidden in it, and the app sent that code back.",
+    "Now Leglas turns those requests away and normal pages load as before.",
+    "It means a share link cannot be used this way, though updating Vite is still worth doing."
+   ]
+  }
+ ]
+}
