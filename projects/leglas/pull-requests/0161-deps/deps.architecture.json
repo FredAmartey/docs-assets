@@ -1,0 +1,195 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "The packages behind 21 security alerts",
+  "locale": "en",
+  "output": "deps.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "82bab625a46bbe07a1cab6330373f2f5e4b2aacf"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "mcp",
+   "type": "backend",
+   "label": "leglas-mcp",
+   "sublabel": "Talks over stdio",
+   "sources": [
+    {
+     "path": "packages/mcp/src/bin.ts",
+     "line": 42
+    }
+   ]
+  },
+  {
+   "id": "sdk",
+   "type": "backend",
+   "label": "MCP SDK",
+   "sublabel": "1.32.0, unchanged",
+   "sources": [
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 639
+    }
+   ]
+  },
+  {
+   "id": "web",
+   "type": "external",
+   "label": "hono, node-server, ip-address",
+   "sublabel": "Never started by Leglas",
+   "sources": [
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 1633
+    },
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 614
+    },
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 1651
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "uri",
+   "type": "backend",
+   "label": "fast-uri 3.1.9",
+   "sublabel": "Parses schema links",
+   "sources": [
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 1563
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "tests",
+   "type": "backend",
+   "label": "Vitest 4.1.12",
+   "sublabel": "Runs the tests",
+   "sources": [
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 2364
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "vite",
+   "type": "backend",
+   "label": "Vite 8.4.4",
+   "sublabel": "Clears the critical alert",
+   "sources": [
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 2321
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "ws",
+   "type": "backend",
+   "label": "ws 8.23.3",
+   "sublabel": "Through happy-dom",
+   "sources": [
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 2422
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "shell",
+   "type": "frontend",
+   "label": "Shell build",
+   "sublabel": "Vite 7.3.8, already fixed",
+   "sources": [
+    {
+     "path": "packages/shell/package.json",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "id": "semver",
+   "type": "backend",
+   "label": "semver 6.3.2",
+   "sublabel": "Through Babel",
+   "sources": [
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 2101
+    }
+   ],
+   "change": "modified"
+  }
+ ],
+ "connections": [
+  {
+   "id": "a",
+   "from": "mcp",
+   "to": "sdk",
+   "label": "Uses"
+  },
+  {
+   "id": "b",
+   "from": "sdk",
+   "to": "web",
+   "label": "Pulls in",
+   "change": "modified"
+  },
+  {
+   "id": "c",
+   "from": "sdk",
+   "to": "uri",
+   "label": "Checks with",
+   "change": "modified"
+  },
+  {
+   "id": "d",
+   "from": "tests",
+   "to": "vite",
+   "label": "Loads",
+   "change": "modified"
+  },
+  {
+   "id": "e",
+   "from": "tests",
+   "to": "ws",
+   "label": "Pulls in",
+   "change": "modified"
+  },
+  {
+   "id": "f",
+   "from": "shell",
+   "to": "semver",
+   "label": "Pulls in",
+   "change": "modified"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Why the risk was low",
+   "items": [
+    "leglas-mcp speaks over stdio and starts no web server.",
+    "The affected Vite only loads Vitest and is never served to a network."
+   ]
+  }
+ ]
+}

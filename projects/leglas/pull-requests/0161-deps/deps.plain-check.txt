@@ -1,0 +1,7 @@
+structure: PASS
+labels: 0 FAIL, 4 WARN
+  WARN over-four components[0].sublabel "Direct, with no web server" (5 words)
+  WARN over-four components[3].sublabel "Reads links in data rules" (5 words)
+  WARN over-four components[7].sublabel "Its build tool was safe" (5 words)
+  WARN over-four components[8].sublabel "Only build and test tools" (5 words)
+result: PASS

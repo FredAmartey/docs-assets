@@ -1,0 +1,196 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Leglas now uses the fixed versions",
+  "locale": "en",
+  "output": "deps-plain.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "82bab625a46bbe07a1cab6330373f2f5e4b2aacf"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "mcp",
+   "type": "backend",
+   "label": "Link to your agent",
+   "sublabel": "Direct, with no web server",
+   "sources": [
+    {
+     "path": "packages/mcp/src/bin.ts",
+     "line": 42
+    }
+   ]
+  },
+  {
+   "id": "sdk",
+   "type": "backend",
+   "label": "Agent toolkit",
+   "sublabel": "Same version as before",
+   "sources": [
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 639
+    }
+   ]
+  },
+  {
+   "id": "web",
+   "type": "external",
+   "label": "Unused web server parts",
+   "sublabel": "Leglas never starts them",
+   "sources": [
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 1633
+    },
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 614
+    },
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 1651
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "uri",
+   "type": "backend",
+   "label": "Address reader",
+   "sublabel": "Reads links in data rules",
+   "sources": [
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 1563
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "tests",
+   "type": "backend",
+   "label": "Test runner",
+   "sublabel": "Runs every test",
+   "sources": [
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 2364
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "vite",
+   "type": "backend",
+   "label": "Build tool for tests",
+   "sublabel": "Had the critical alert",
+   "sources": [
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 2321
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "ws",
+   "type": "backend",
+   "label": "Live connection tool",
+   "sublabel": "Used only in tests",
+   "sources": [
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 2422
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "shell",
+   "type": "frontend",
+   "label": "Building the interface",
+   "sublabel": "Its build tool was safe",
+   "sources": [
+    {
+     "path": "packages/shell/package.json",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "id": "semver",
+   "type": "backend",
+   "label": "Version number reader",
+   "sublabel": "Only build and test tools",
+   "sources": [
+    {
+     "path": "pnpm-lock.yaml",
+     "line": 2101
+    }
+   ],
+   "change": "modified"
+  }
+ ],
+ "connections": [
+  {
+   "id": "a",
+   "from": "mcp",
+   "to": "sdk",
+   "label": "Uses"
+  },
+  {
+   "id": "b",
+   "from": "sdk",
+   "to": "web",
+   "label": "Brings along",
+   "change": "modified"
+  },
+  {
+   "id": "c",
+   "from": "sdk",
+   "to": "uri",
+   "label": "Checks data with",
+   "change": "modified"
+  },
+  {
+   "id": "d",
+   "from": "tests",
+   "to": "vite",
+   "label": "Starts",
+   "change": "modified"
+  },
+  {
+   "id": "e",
+   "from": "tests",
+   "to": "ws",
+   "label": "Brings along",
+   "change": "modified"
+  },
+  {
+   "id": "f",
+   "from": "shell",
+   "to": "semver",
+   "label": "Brings along",
+   "change": "modified"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "emerald",
+   "title": "ELI5",
+   "items": [
+    "Leglas used older versions of eight packages with known security holes, one of them critical.",
+    "It now uses fixed versions of all eight.",
+    "We found no way these put people using Leglas at risk, but a list of old warnings can hide a real one."
+   ]
+  }
+ ]
+}
