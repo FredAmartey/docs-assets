@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Writing through a symlinked directory",
+    "subtitle": "InMemoryFs, where lnk is a symlink to real",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "diagram.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "lanes": [
+    {
+      "id": "now",
+      "label": "With this PR"
+    },
+    {
+      "id": "before",
+      "label": "Before",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "write",
+    "real",
+    "found"
+  ],
+  "nodes": [
+    {
+      "id": "write",
+      "lane": "now",
+      "type": "external",
+      "icon": "terminal",
+      "label": "echo hi > lnk/a.txt",
+      "sublabel": "lnk points to real"
+    },
+    {
+      "id": "real",
+      "lane": "now",
+      "type": "database",
+      "icon": "doc",
+      "label": "real/a.txt",
+      "sublabel": "stored here"
+    },
+    {
+      "id": "found",
+      "lane": "now",
+      "type": "backend",
+      "icon": "success",
+      "label": "cat prints hi",
+      "sublabel": "by either path"
+    },
+    {
+      "id": "lost",
+      "lane": "before",
+      "type": "security",
+      "icon": "doc",
+      "label": "lnk/a.txt",
+      "sublabel": "stored here"
+    },
+    {
+      "id": "missing",
+      "lane": "before",
+      "type": "security",
+      "icon": "failure",
+      "label": "cat finds no file",
+      "sublabel": "but the write exits 0"
+    }
+  ],
+  "edges": [
+    {
+      "id": "write-real",
+      "from": "write",
+      "to": "real",
+      "label": "follow the link",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "real-found",
+      "from": "real",
+      "to": "found",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "write-lost",
+      "from": "write",
+      "to": "lost",
+      "label": "use path as typed",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "lost-missing",
+      "from": "lost",
+      "to": "missing",
+      "label": "reads look in real",
+      "variant": "security",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Also follow the link now",
+      "items": [
+        "mkdir, rm, cp, mv, ln, ls and readlink"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Left alone",
+      "items": [
+        "Writing to a link to a file still replaces the link."
+      ]
+    }
+  ]
+}
