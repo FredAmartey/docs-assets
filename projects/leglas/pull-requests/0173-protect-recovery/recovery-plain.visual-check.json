@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "f4bb32fe-eb04-4c39-a2dd-dd4c93c0dfcf",
+  "deliveryReceiptId": "72304025-9325-4d09-8a8a-32409551115e",
   "artifact": {
     "path": "recovery-plain.html",
-    "sha256": "fa92c2eff0497715dde3df0fedf377fa66c865c48161e2ec80d6f29689785daa",
-    "bytes": 1212393
+    "sha256": "71d4e2ccc0eaad93514f2a367a45390d5d9701acceda3e9fbbad9b4947581078",
+    "bytes": 1212391
   },
   "state": {
     "detail": "read",
