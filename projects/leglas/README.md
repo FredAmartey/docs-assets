@@ -141,6 +141,7 @@ documents.
 | `0182-tunnel-fixtures` | [#182](https://github.com/FredAmartey/leglas/pull/182) |
 | `0183-config-recovery` | [#183](https://github.com/FredAmartey/leglas/pull/183) |
 | `0184-direction-isolation` | [#184](https://github.com/FredAmartey/leglas/pull/184) |
+| `0185-preview-switch` | [#185](https://github.com/FredAmartey/leglas/pull/185) |
 
 Historical links should pin the commit that introduced this batch. Do not
 replace an existing capture in place.

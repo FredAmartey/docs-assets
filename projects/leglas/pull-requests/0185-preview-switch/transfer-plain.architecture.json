@@ -1,0 +1,121 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Large previews can now travel compressed",
+  "locale": "en",
+  "output": "transfer-plain.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "a252dcb9370efef32053f5c008f2ab96dcb595c5"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "file",
+   "type": "backend",
+   "label": "Read a preview file",
+   "sublabel": "After checking access",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 2460
+    }
+   ]
+  },
+  {
+   "id": "pick",
+   "type": "backend",
+   "label": "Check for compression",
+   "sublabel": "Large web pages only",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 527
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "gzip",
+   "type": "backend",
+   "label": "Send a compressed copy",
+   "sublabel": "Use fast compression",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 538
+    }
+   ],
+   "change": "added"
+  },
+  {
+   "id": "raw",
+   "type": "backend",
+   "label": "Send the original",
+   "sublabel": "Keep its full size",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 544
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "pick",
+   "label": "Request and size",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 527
+    }
+   ],
+   "from": "file",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "gzip",
+   "label": "Browser accepts compression",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 538
+    }
+   ],
+   "from": "pick",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "raw",
+   "label": "Otherwise",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 544
+    }
+   ],
+   "from": "pick"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "ELI5",
+   "items": [
+    "Leglas used to send each preview file at its full size.",
+    "It now compresses large web pages when the browser allows it and has no stronger preference for the original.",
+    "Each visit still gets a fresh copy."
+   ]
+  }
+ ]
+}

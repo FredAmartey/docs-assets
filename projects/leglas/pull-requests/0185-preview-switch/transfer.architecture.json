@@ -1,0 +1,121 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Large HTML previews can now use gzip",
+  "locale": "en",
+  "output": "transfer.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "a252dcb9370efef32053f5c008f2ab96dcb595c5"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "file",
+   "type": "backend",
+   "label": "Mounted file request",
+   "sublabel": "After access checks",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 2460
+    }
+   ]
+  },
+  {
+   "id": "pick",
+   "type": "backend",
+   "label": "Choose encoding",
+   "sublabel": "HTML GET from 16 KiB",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 527
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "gzip",
+   "type": "backend",
+   "label": "Stream gzip",
+   "sublabel": "Level one",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 538
+    }
+   ],
+   "change": "added"
+  },
+  {
+   "id": "raw",
+   "type": "backend",
+   "label": "Original response",
+   "sublabel": "Unencoded bytes",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 544
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "pick",
+   "label": "Request and size",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 527
+    }
+   ],
+   "from": "file",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "gzip",
+   "label": "Gzip negotiated",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 538
+    }
+   ],
+   "from": "pick",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "raw",
+   "label": "Otherwise",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 544
+    }
+   ],
+   "from": "pick"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Runtime",
+   "items": [
+    "Leglas used to send the full HTML file on every request.",
+    "It now streams gzip for mounted HTML files of at least 16 KiB when the browser accepts it without preferring plain text.",
+    "Each request still reads the file from disk."
+   ]
+  }
+ ]
+}
