@@ -1,0 +1,122 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Live updates can queue one follow-up read",
+  "locale": "en",
+  "output": "refresh.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "adceabcf62351493290396fc8764aab3d476d460"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "live",
+   "type": "frontend",
+   "label": "Live connection",
+   "sublabel": "Message or reconnect",
+   "sources": [
+    {
+     "path": "packages/shell/src/net/live.ts",
+     "line": 89
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "check",
+   "type": "backend",
+   "label": "Poll scheduler",
+   "sublabel": "Checks for an active read",
+   "sources": [
+    {
+     "path": "packages/shell/src/net/poll.ts",
+     "line": 66
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "next",
+   "type": "messagebus",
+   "label": "One pending read",
+   "sublabel": "After a successful read",
+   "sources": [
+    {
+     "path": "packages/shell/src/net/poll.ts",
+     "line": 49
+    }
+   ],
+   "change": "added"
+  },
+  {
+   "id": "now",
+   "type": "external",
+   "label": "Immediate read",
+   "sublabel": "No active poll",
+   "sources": [
+    {
+     "path": "packages/shell/src/net/poll.ts",
+     "line": 32
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "check",
+   "label": "Notify subscriber",
+   "citations": [
+    {
+     "path": "packages/shell/src/net/poll.ts",
+     "line": 66
+    }
+   ],
+   "from": "live",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "next",
+   "label": "Read in flight",
+   "citations": [
+    {
+     "path": "packages/shell/src/net/poll.ts",
+     "line": 49
+    }
+   ],
+   "from": "check",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "now",
+   "label": "Idle",
+   "citations": [
+    {
+     "path": "packages/shell/src/net/poll.ts",
+     "line": 32
+    }
+   ],
+   "from": "check"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Runtime",
+   "items": [
+    "A notice during a read used to wait for the next poll.",
+    "A reconnect also triggers a refresh and a busy poller records one pending read.",
+    "A successful read can now fetch missed changes without waiting for the timer."
+   ]
+  }
+ ]
+}

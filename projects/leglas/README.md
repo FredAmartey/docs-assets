@@ -120,6 +120,7 @@ documents.
 | `0161-deps` | [#161](https://github.com/FredAmartey/leglas/pull/161) |
 | `0162-share-vite-modules` | [#162](https://github.com/FredAmartey/leglas/pull/162) |
 | `0163-parallel-adds` | [#163](https://github.com/FredAmartey/leglas/pull/163) |
+| `0164-live-updates-on-slow-links` | [#164](https://github.com/FredAmartey/leglas/pull/164) |
 | `0165-missing-browser-opener` | [#165](https://github.com/FredAmartey/leglas/pull/165) |
 | `0166-cache-interface-files` | [#166](https://github.com/FredAmartey/leglas/pull/166) |
 | `0167-finish-interrupted-previews` | [#167](https://github.com/FredAmartey/leglas/pull/167) |

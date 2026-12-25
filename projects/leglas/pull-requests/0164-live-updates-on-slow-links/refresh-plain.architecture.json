@@ -1,0 +1,122 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Leglas now remembers changes while loading",
+  "locale": "en",
+  "output": "refresh-plain.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "adceabcf62351493290396fc8764aab3d476d460"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "live",
+   "type": "frontend",
+   "label": "Watch for changes",
+   "sublabel": "Notice or restored connection",
+   "sources": [
+    {
+     "path": "packages/shell/src/net/live.ts",
+     "line": 89
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "check",
+   "type": "backend",
+   "label": "Check for a read",
+   "sublabel": "Already loading or free",
+   "sources": [
+    {
+     "path": "packages/shell/src/net/poll.ts",
+     "line": 66
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "next",
+   "type": "messagebus",
+   "label": "Remember one check",
+   "sublabel": "After a successful read",
+   "sources": [
+    {
+     "path": "packages/shell/src/net/poll.ts",
+     "line": 49
+    }
+   ],
+   "change": "added"
+  },
+  {
+   "id": "now",
+   "type": "external",
+   "label": "Read right away",
+   "sublabel": "Nothing else loading",
+   "sources": [
+    {
+     "path": "packages/shell/src/net/poll.ts",
+     "line": 32
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "check",
+   "label": "Ask for an update",
+   "citations": [
+    {
+     "path": "packages/shell/src/net/poll.ts",
+     "line": 66
+    }
+   ],
+   "from": "live",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "next",
+   "label": "Already reading",
+   "citations": [
+    {
+     "path": "packages/shell/src/net/poll.ts",
+     "line": 49
+    }
+   ],
+   "from": "check",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "now",
+   "label": "Free to read",
+   "citations": [
+    {
+     "path": "packages/shell/src/net/poll.ts",
+     "line": 32
+    }
+   ],
+   "from": "check"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "ELI5",
+   "items": [
+    "Leglas used to miss changes that arrived while it was loading.",
+    "It now checks again after reconnecting and remembers one check if already busy.",
+    "After a successful read it can show the latest change without waiting for the timer."
+   ]
+  }
+ ]
+}
