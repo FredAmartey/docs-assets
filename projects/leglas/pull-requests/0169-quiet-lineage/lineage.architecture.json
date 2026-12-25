@@ -1,0 +1,122 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "The trail skips settled SVG marks and hidden updates",
+  "locale": "en",
+  "output": "lineage.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "792ed143db693fce234c38ae40cec91daac75ae0"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "panel",
+   "type": "frontend",
+   "label": "Panel state",
+   "sublabel": "Current and outgoing trails",
+   "sources": [
+    {
+     "path": "packages/shell/src/Shell.tsx",
+     "line": 2538
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "gate",
+   "type": "frontend",
+   "label": "Visibility deadline",
+   "sublabel": "Include the fade",
+   "sources": [
+    {
+     "path": "packages/shell/src/lineage/Trail.tsx",
+     "line": 76
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "bloom",
+   "type": "frontend",
+   "label": "Active blooms",
+   "sublabel": "Skip settled marks",
+   "sources": [
+    {
+     "path": "packages/shell/src/lineage/Trail.tsx",
+     "line": 128
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "time",
+   "type": "frontend",
+   "label": "Animation clock",
+   "sublabel": "Keep tracking phase",
+   "sources": [
+    {
+     "path": "packages/shell/src/lineage/Trail.tsx",
+     "line": 137
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "gate",
+   "label": "Collapsed state",
+   "citations": [
+    {
+     "path": "packages/shell/src/lineage/Trail.tsx",
+     "line": 76
+    }
+   ],
+   "from": "panel",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "bloom",
+   "label": "Visible frames",
+   "citations": [
+    {
+     "path": "packages/shell/src/lineage/Trail.tsx",
+     "line": 128
+    }
+   ],
+   "from": "gate",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "time",
+   "label": "Every frame",
+   "citations": [
+    {
+     "path": "packages/shell/src/lineage/Trail.tsx",
+     "line": 137
+    }
+   ],
+   "from": "gate"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Runtime",
+   "items": [
+    "The trail used to write every dot on every frame.",
+    "It now skips settled marks and stops painting after the panel fades out.",
+    "The animation clock keeps running so reopening preserves the pulse."
+   ]
+  }
+ ]
+}

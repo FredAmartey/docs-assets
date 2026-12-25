@@ -1,0 +1,122 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "The trail skips dots at rest",
+  "locale": "en",
+  "output": "lineage-plain.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "792ed143db693fce234c38ae40cec91daac75ae0"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "panel",
+   "type": "frontend",
+   "label": "Check the panel",
+   "sublabel": "Both trails",
+   "sources": [
+    {
+     "path": "packages/shell/src/Shell.tsx",
+     "line": 2538
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "gate",
+   "type": "frontend",
+   "label": "Watch the fade",
+   "sublabel": "Keep drawing until hidden",
+   "sources": [
+    {
+     "path": "packages/shell/src/lineage/Trail.tsx",
+     "line": 76
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "bloom",
+   "type": "frontend",
+   "label": "Update glowing dots",
+   "sublabel": "Skip dots at rest",
+   "sources": [
+    {
+     "path": "packages/shell/src/lineage/Trail.tsx",
+     "line": 128
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "time",
+   "type": "frontend",
+   "label": "Keep time",
+   "sublabel": "Follow the pulse",
+   "sources": [
+    {
+     "path": "packages/shell/src/lineage/Trail.tsx",
+     "line": 137
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "gate",
+   "label": "Panel position",
+   "citations": [
+    {
+     "path": "packages/shell/src/lineage/Trail.tsx",
+     "line": 76
+    }
+   ],
+   "from": "panel",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "bloom",
+   "label": "While visible",
+   "citations": [
+    {
+     "path": "packages/shell/src/lineage/Trail.tsx",
+     "line": 128
+    }
+   ],
+   "from": "gate",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "time",
+   "label": "Every frame",
+   "citations": [
+    {
+     "path": "packages/shell/src/lineage/Trail.tsx",
+     "line": 137
+    }
+   ],
+   "from": "gate"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "ELI5",
+   "items": [
+    "The trail used to redraw every dot on every frame.",
+    "It now skips dots at rest and stops drawing after the panel fades out.",
+    "The pulse stays in time when the panel opens again."
+   ]
+  }
+ ]
+}
