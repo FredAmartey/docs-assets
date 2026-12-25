@@ -1,0 +1,121 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Writers queue locally before taking the file lock",
+  "locale": "en",
+  "output": "writers.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "6b67ab88b9e14c9f43b15d67e9e423ab0bcda2fb"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "writes",
+   "type": "backend",
+   "label": "Direction saves",
+   "sublabel": "Same project file",
+   "sources": [
+    {
+     "path": "packages/server/src/config/local-previews.ts",
+     "line": 32
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "queue",
+   "type": "messagebus",
+   "label": "Per-path queue",
+   "sublabel": "One per process",
+   "sources": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 34
+    }
+   ],
+   "change": "added"
+  },
+  {
+   "id": "lock",
+   "type": "backend",
+   "label": "File lock",
+   "sublabel": "Excludes other processes",
+   "sources": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 54
+    }
+   ]
+  },
+  {
+   "id": "save",
+   "type": "backend",
+   "label": "Write and release",
+   "sublabel": "Next writer can proceed",
+   "sources": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 62
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "queue",
+   "label": "Enqueue write",
+   "citations": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 34
+    }
+   ],
+   "from": "writes",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "lock",
+   "label": "Take next turn",
+   "citations": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 54
+    }
+   ],
+   "from": "queue",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "save",
+   "label": "Lock acquired",
+   "citations": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 62
+    }
+   ],
+   "from": "lock"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Runtime",
+   "items": [
+    "Writers used to retry on a fixed timer even inside one process.",
+    "Each process now queues writes per path and still takes a file lock.",
+    "The next local save can start when the previous one finishes."
+   ]
+  }
+ ]
+}

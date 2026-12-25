@@ -1,0 +1,121 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Saves now wait their turn for each file",
+  "locale": "en",
+  "output": "writers-plain.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "6b67ab88b9e14c9f43b15d67e9e423ab0bcda2fb"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "writes",
+   "type": "backend",
+   "label": "Save directions",
+   "sublabel": "In the same project",
+   "sources": [
+    {
+     "path": "packages/server/src/config/local-previews.ts",
+     "line": 32
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "queue",
+   "type": "messagebus",
+   "label": "Wait in line",
+   "sublabel": "Per file and copy",
+   "sources": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 34
+    }
+   ],
+   "change": "added"
+  },
+  {
+   "id": "lock",
+   "type": "backend",
+   "label": "Lock the file",
+   "sublabel": "Other copies must wait",
+   "sources": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 54
+    }
+   ]
+  },
+  {
+   "id": "save",
+   "type": "backend",
+   "label": "Save and unlock",
+   "sublabel": "Next save can start",
+   "sources": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 62
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "queue",
+   "label": "Join the line",
+   "citations": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 34
+    }
+   ],
+   "from": "writes",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "lock",
+   "label": "Take the next turn",
+   "citations": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 54
+    }
+   ],
+   "from": "queue",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "save",
+   "label": "Got the lock",
+   "citations": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 62
+    }
+   ],
+   "from": "lock"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "ELI5",
+   "items": [
+    "Two saves from one running copy used to wait on a timer if they overlapped.",
+    "Each copy now lines up saves for the same file and locks it against other copies.",
+    "The next save can start as soon as the last one finishes."
+   ]
+  }
+ ]
+}
