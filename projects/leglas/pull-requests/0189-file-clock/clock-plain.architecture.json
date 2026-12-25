@@ -1,0 +1,71 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Files replaced at startup are no longer kept",
+  "locale": "en",
+  "output": "clock-plain.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "25c40969806348fa74cd80d70987ed51dd1d23a6"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "start",
+   "type": "backend",
+   "label": "Leglas starts",
+   "sublabel": "Leave a small gap",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 930
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "check",
+   "type": "backend",
+   "label": "Is this file older?",
+   "sublabel": "Only keep older ones",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 459
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "check",
+   "label": "Earlier cutoff",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 459
+    }
+   ],
+   "from": "start",
+   "change": "modified"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "ELI5",
+   "items": [
+    "A file replaced as Leglas started could look older than it was.",
+    "Your browser could then keep it for a year.",
+    "Leglas now leaves a small gap so new files load fresh."
+   ]
+  }
+ ]
+}

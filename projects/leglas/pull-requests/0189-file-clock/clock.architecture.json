@@ -1,0 +1,71 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Interface files need 50 ms of age to be kept",
+  "locale": "en",
+  "output": "clock.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "25c40969806348fa74cd80d70987ed51dd1d23a6"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "start",
+   "type": "backend",
+   "label": "Server starts",
+   "sublabel": "Cutoff 50 ms earlier",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 930
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "check",
+   "type": "backend",
+   "label": "Compare file times",
+   "sublabel": "Cache only older files",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 459
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "check",
+   "label": "Earlier cutoff",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 459
+    }
+   ],
+   "from": "start",
+   "change": "modified"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Runtime",
+   "items": [
+    "A file written just after startup could carry a time from just before it.",
+    "The cutoff is now 50 ms before the server started.",
+    "Files written in that gap are fetched on each visit."
+   ]
+  }
+ ]
+}

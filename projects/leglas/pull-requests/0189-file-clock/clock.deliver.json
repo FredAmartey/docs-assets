@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0336ebf6-dc1d-4e3e-83bc-8280d4c7611c",
+  "ok": true,
+  "command": "deliver",
+  "type": "architecture",
+  "input": "clock.architecture.json",
+  "output": "clock.html",
+  "specification": {
+    "sha256": "15c2111a2adf7377dc1ddd3a8aa66d34823fc4f387f873a2cdb483b3523ce79e",
+    "bytes": 1400
+  },
+  "artifact": {
+    "sha256": "5fd48981f773ccb7b33da9f3cc3e4c04ad06a9aa682427a993eef606469ab372",
+    "bytes": 1205260
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  },
+  "evidence": {
+    "verified": true,
+    "repository": "https://github.com/FredAmartey/leglas",
+    "revision": "25c40969806348fa74cd80d70987ed51dd1d23a6",
+    "references": 3
+  },
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "disabled"
+  }
+}
