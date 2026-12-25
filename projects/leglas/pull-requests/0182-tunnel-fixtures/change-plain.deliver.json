@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "31a34be2-0ed0-49ad-b5aa-2b66db52e77a",
+  "ok": true,
+  "command": "deliver",
+  "type": "architecture",
+  "input": "change-plain.architecture.json",
+  "output": "change-plain.html",
+  "specification": {
+    "sha256": "9d728e825e1a866288366dee308d6bfd6dba051ed617793406bd8c4f3bd07452",
+    "bytes": 2546
+  },
+  "artifact": {
+    "sha256": "ed3673e359560e77bdf45afe40fe2dfa54bd5ceb68f6a015bbc7410e232bf03b",
+    "bytes": 1207503
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  },
+  "evidence": {
+    "verified": true,
+    "repository": "https://github.com/FredAmartey/leglas",
+    "revision": "2750e964fc01261c6a10a5360dd5c5fb4dff2cea",
+    "references": 4
+  },
+  "diagnostics": [
+    {
+      "code": "repository-evidence/comment-only-citation",
+      "severity": "warning",
+      "message": "/components/0/sources/0 cites only comments or blank lines (packages/server/src/share/tunnel.test.ts:26); cite executable code or a live call site for behavior claims.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/components/0/sources/0",
+        "diagramType": "architecture",
+        "collection": "components",
+        "nodeId": "start",
+        "componentId": "start"
+      },
+      "evidence": {
+        "sourcePath": "packages/server/src/share/tunnel.test.ts",
+        "line": 26,
+        "revision": "2750e964fc01261c6a10a5360dd5c5fb4dff2cea"
+      },
+      "supportedFixes": [
+        "expand or move the cited range to include executable code or the live call site"
+      ]
+    }
+  ],
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "disabled"
+  }
+}

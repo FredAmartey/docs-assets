@@ -138,6 +138,7 @@ documents.
 | `0179-close-generation-fixture` | [#179](https://github.com/FredAmartey/leglas/pull/179) |
 | `0180-variation-parent` | [#180](https://github.com/FredAmartey/leglas/pull/180) |
 | `0181-variation-release` | [#181](https://github.com/FredAmartey/leglas/pull/181) |
+| `0182-tunnel-fixtures` | [#182](https://github.com/FredAmartey/leglas/pull/182) |
 
 Historical links should pin the commit that introduced this batch. Do not
 replace an existing capture in place.
