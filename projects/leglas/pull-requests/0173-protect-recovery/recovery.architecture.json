@@ -1,0 +1,123 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "An updated writer recovers only its own lock format",
+  "locale": "en",
+  "output": "recovery.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "8b14f6c163800ef21e741a203134a197700e8842"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "turn",
+   "type": "backend",
+   "label": "SQLite transaction",
+   "sublabel": "Hold until release",
+   "sources": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 85
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "check",
+   "type": "backend",
+   "label": "Hard link at lock path",
+   "sublabel": "Check device and inode",
+   "sources": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 103
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "wait",
+   "type": "backend",
+   "label": "Foreign lock",
+   "sublabel": "Retry within budget",
+   "sources": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 114
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "save",
+   "type": "database",
+   "label": "Registry or queue",
+   "sublabel": "Write JSON under guard",
+   "sources": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 146
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "check",
+   "label": "Exclusive access",
+   "citations": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 103
+    }
+   ],
+   "from": "turn",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "wait",
+   "label": "Other owner",
+   "citations": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 114
+    }
+   ],
+   "from": "check",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "save",
+   "label": "New or matching link",
+   "citations": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 146
+    }
+   ],
+   "from": "check",
+   "change": "modified"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Runtime",
+   "items": [
+    "Two processes could remove the same lock and both report success.",
+    "A SQLite transaction now guards the writer marker while the JSON file changes.",
+    "A retry can reuse a matching marker but must wait for an older directory."
+   ]
+  }
+ ]
+}

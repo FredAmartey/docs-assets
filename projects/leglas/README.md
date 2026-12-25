@@ -129,6 +129,7 @@ documents.
 | `0170-release-runtime` | [#170](https://github.com/FredAmartey/leglas/pull/170) |
 | `0171-drag-work` | [#171](https://github.com/FredAmartey/leglas/pull/171) |
 | `0172-protect-project-notes` | [#172](https://github.com/FredAmartey/leglas/pull/172) |
+| `0173-protect-recovery` | [#173](https://github.com/FredAmartey/leglas/pull/173) |
 
 Historical links should pin the commit that introduced this batch. Do not
 replace an existing capture in place.

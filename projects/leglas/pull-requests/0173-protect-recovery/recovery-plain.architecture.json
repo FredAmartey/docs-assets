@@ -1,0 +1,123 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Saves now wait for older writers",
+  "locale": "en",
+  "output": "recovery-plain.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "8b14f6c163800ef21e741a203134a197700e8842"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "turn",
+   "type": "backend",
+   "label": "Take a turn",
+   "sublabel": "Hold it through saving",
+   "sources": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 85
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "check",
+   "type": "backend",
+   "label": "Check the lock",
+   "sublabel": "Recognize our own marker",
+   "sources": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 103
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "wait",
+   "type": "backend",
+   "label": "Wait before trying again",
+   "sublabel": "Stop after repeated attempts",
+   "sources": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 114
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "save",
+   "type": "database",
+   "label": "Save the change",
+   "sublabel": "Directions or requests",
+   "sources": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 146
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "check",
+   "label": "One writer",
+   "citations": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 103
+    }
+   ],
+   "from": "turn",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "wait",
+   "label": "Someone else owns it",
+   "citations": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 114
+    }
+   ],
+   "from": "check",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "save",
+   "label": "New or matching marker",
+   "citations": [
+    {
+     "path": "packages/server/src/file-lock.ts",
+     "line": 146
+    }
+   ],
+   "from": "check",
+   "change": "modified"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "ELI5",
+   "items": [
+    "Two writers could both report success while only one save survived.",
+    "Now updated writers take turns and can recover after a crash.",
+    "They wait for an older writer because it may only be paused."
+   ]
+  }
+ ]
+}
