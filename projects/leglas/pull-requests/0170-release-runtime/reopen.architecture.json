@@ -1,0 +1,124 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Chrome checks a repeat visit after a CLI add",
+  "locale": "en",
+  "output": "reopen.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "814c8b57cd90b2053bcc5e4d8b936d2e27ca16ad"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "away",
+   "type": "frontend",
+   "label": "Leave the shell",
+   "sublabel": "Navigate to a blank page",
+   "sources": [
+    {
+     "path": "bench/journeys.ts",
+     "line": 624
+    }
+   ],
+   "change": "added"
+  },
+  {
+   "id": "save",
+   "type": "backend",
+   "label": "CLI add",
+   "sublabel": "Run leglas add while away",
+   "sources": [
+    {
+     "path": "bench/journeys.ts",
+     "line": 625
+    }
+   ],
+   "change": "added"
+  },
+  {
+   "id": "visit",
+   "type": "frontend",
+   "label": "Warm navigation",
+   "sublabel": "Same browser cache",
+   "sources": [
+    {
+     "path": "bench/journeys.ts",
+     "line": 639
+    }
+   ],
+   "change": "added"
+  },
+  {
+   "id": "check",
+   "type": "backend",
+   "label": "Request ceiling",
+   "sublabel": "Check first rail and paint",
+   "sources": [
+    {
+     "path": "bench/journeys.ts",
+     "line": 674
+    }
+   ],
+   "change": "added"
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "save",
+   "label": "Page closed",
+   "citations": [
+    {
+     "path": "bench/journeys.ts",
+     "line": 625
+    }
+   ],
+   "from": "away",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "visit",
+   "label": "Direction saved",
+   "citations": [
+    {
+     "path": "bench/journeys.ts",
+     "line": 639
+    }
+   ],
+   "from": "save",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "check",
+   "label": "Requests and visible list",
+   "citations": [
+    {
+     "path": "bench/journeys.ts",
+     "line": 674
+    }
+   ],
+   "from": "visit",
+   "change": "modified"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Runtime",
+   "items": [
+    "The benchmark used to end after boot and idle.",
+    "It now leaves the page and adds a direction before reopening it.",
+    "The new ceiling counts interface requests while a separate check verifies the visible result."
+   ]
+  }
+ ]
+}
