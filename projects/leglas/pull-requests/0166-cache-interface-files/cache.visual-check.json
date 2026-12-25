@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "visual-check",
+  "evidenceKind": "automated-browser",
+  "status": "fail",
+  "visualReview": "pending",
+  "provenance": "current",
+  "deliveryReceiptId": "8d5c93d9-0898-4c4c-affe-97d22fc5ba81",
+  "artifact": {
+    "path": "cache.html",
+    "sha256": "6e3ae5e1a0e15b16db59d828d2007234ba2bee4cca9ce11115f04a6349504404",
+    "bytes": 1212306
+  },
+  "state": {
+    "detail": "read",
+    "motion": "still"
+  },
+  "chrome": {
+    "status": "not-checked",
+    "executable": null
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/evidence-path-conflict",
+      "severity": "error",
+      "message": "visual-check will not replace the existing unowned evidence path \"cache.visual-check.json\".",
+      "subject": {
+        "artifact": "cache.html",
+        "evidencePath": "cache.visual-check.json"
+      },
+      "evidence": {
+        "reason": {
+          "code": "ownership-artifact-mismatch"
+        }
+      },
+      "supportedFixes": [
+        "move the conflicting file aside, or choose a separate --out-dir, then rerun visual-check"
+      ]
+    }
+  ],
+  "containment": {
+    "status": "fail",
+    "policy": "fit-or-reader-declared-readable-vertical-scroll",
+    "viewports": []
+  },
+  "themeStates": {
+    "status": "fail",
+    "viewports": []
+  },
+  "readability": {
+    "status": "fail",
+    "minimumProjectedNodeTextPx": 6,
+    "viewports": []
+  },
+  "viewerChrome": {
+    "status": "fail",
+    "viewports": []
+  },
+  "captures": {
+    "status": "fail",
+    "screenshots": [],
+    "contactSheet": null
+  },
+  "sidecars": {
+    "receipt": "cache.visual-check.json",
+    "contactSheet": "cache.visual-check.html",
+    "files": []
+  },
+  "error": "visual-check will not replace the existing unowned evidence path \"cache.visual-check.json\"."
+}

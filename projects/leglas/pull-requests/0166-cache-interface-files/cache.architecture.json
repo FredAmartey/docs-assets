@@ -1,0 +1,120 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Only hashed shell assets get a year in the browser cache",
+  "locale": "en",
+  "output": "cache.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "e7189a3d868aa7ceba4463ecda38dcd0e167796c"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "page",
+   "type": "frontend",
+   "label": "Shell request",
+   "sublabel": "Browser opens a share",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 2606
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "backend",
+   "label": "Shell file check",
+   "sublabel": "Bundled hash and timestamps",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 477
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "reuse",
+   "type": "frontend",
+   "label": "Private browser cache",
+   "sublabel": "Immutable for one year",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 448
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "fresh",
+   "type": "external",
+   "label": "No storage",
+   "sublabel": "Includes index.html",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 483
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "rule",
+   "label": "Request shell file",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 477
+    }
+   ],
+   "from": "page"
+  },
+  {
+   "id": "e1",
+   "to": "reuse",
+   "label": "Stable bundled asset",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 448
+    }
+   ],
+   "from": "rule",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "fresh",
+   "label": "All other files",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 483
+    }
+   ],
+   "from": "rule"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Runtime",
+   "items": [
+    "Every shell response used to send no-store.",
+    "Now only hashed bundled assets older than server startup get a year of private caching.",
+    "Reloads still fetch the document so upgrades can point to new files."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "The browser now keeps unchanged interface files",
+  "locale": "en",
+  "output": "cache-plain.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "e7189a3d868aa7ceba4463ecda38dcd0e167796c"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "page",
+   "type": "frontend",
+   "label": "Open a share link",
+   "sublabel": "Ask for interface files",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 2606
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "backend",
+   "label": "Check each file",
+   "sublabel": "Bundled name and age",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 477
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "reuse",
+   "type": "frontend",
+   "label": "Keep a private copy",
+   "sublabel": "Reuse for one year",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 448
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "fresh",
+   "type": "external",
+   "label": "Download each visit",
+   "sublabel": "Includes the page itself",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 483
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "rule",
+   "label": "Ask for a file",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 477
+    }
+   ],
+   "from": "page"
+  },
+  {
+   "id": "e1",
+   "to": "reuse",
+   "label": "Unchanged since before startup",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 448
+    }
+   ],
+   "from": "rule",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "fresh",
+   "label": "All other files",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 483
+    }
+   ],
+   "from": "rule"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "ELI5",
+   "items": [
+    "The browser used to download the whole interface on every visit.",
+    "Now it can reuse files whose names change with their contents if they predate startup.",
+    "It still checks the page each time so upgrades show up on reload."
+   ]
+  }
+ ]
+}
