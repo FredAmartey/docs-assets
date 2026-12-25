@@ -1,0 +1,145 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Variations wait for earlier saves",
+  "locale": "en",
+  "output": "variation-plain.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "f4f25bffc67ba0fb750f30f767fa454a12056a02"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "start",
+   "type": "frontend",
+   "label": "Start a variation",
+   "sublabel": "With history on",
+   "sources": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 1578
+    }
+   ]
+  },
+  {
+   "id": "flush",
+   "type": "messagebus",
+   "label": "Wait for saves",
+   "sublabel": "Earlier work finishes",
+   "sources": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 1581
+    }
+   ],
+   "change": "added"
+  },
+  {
+   "id": "read",
+   "type": "backend",
+   "label": "Check remaining sets",
+   "sublabel": "Find the original",
+   "sources": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 1585
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "link",
+   "type": "backend",
+   "label": "Save the variation",
+   "sublabel": "Link to original",
+   "sources": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 1607
+    }
+   ]
+  },
+  {
+   "id": "event",
+   "type": "backend",
+   "label": "Update original set",
+   "sublabel": "Link to variation",
+   "sources": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 1619
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "flush",
+   "label": "Ask for variations",
+   "citations": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 1581
+    }
+   ],
+   "from": "start",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "read",
+   "label": "Saves finished",
+   "citations": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 1585
+    }
+   ],
+   "from": "flush",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "link",
+   "label": "Original set",
+   "citations": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 1607
+    }
+   ],
+   "from": "read"
+  },
+  {
+   "id": "e3",
+   "to": "event",
+   "label": "Original still kept",
+   "citations": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 1619
+    }
+   ],
+   "from": "read"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "ELI5",
+   "items": [
+    "A variation could miss its link while Leglas was saving the original set.",
+    "Leglas now waits for earlier saves before checking which sets to keep.",
+    "The variation and the original set can point to each other."
+   ]
+  }
+ ]
+}
