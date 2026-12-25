@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "A failed retry keeps the original request",
+    "output": "change-plain.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      740,
+      340
+    ],
+    "repository": {
+      "provider": "github",
+      "url": "https://github.com/FredAmartey/leglas",
+      "revision": "f794e03c197c4efb21aff0ea7e0616e820cbdf34"
+    }
+  },
+  "components": [
+    {
+      "id": "start",
+      "type": "backend",
+      "label": "Try the request again",
+      "sublabel": "copy its pictures first",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/requests/requests.ts",
+          "line": 740
+        }
+      ],
+      "tag": "changed"
+    },
+    {
+      "id": "target",
+      "type": "backend",
+      "label": "Keep the original",
+      "sublabel": "leave its pictures alone",
+      "pos": [
+        450,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/requests/requests.ts",
+          "line": 751
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "backend",
+      "label": "Save the replacement",
+      "sublabel": "queue one new request",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/requests/requests.ts",
+          "line": 586
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "type": "backend",
+      "label": "Remove old pictures",
+      "sublabel": "keep the new copies",
+      "pos": [
+        450,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/requests/requests.ts",
+          "line": 756
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "step0",
+      "from": "start",
+      "to": "target",
+      "label": "save fails",
+      "variant": "emphasis"
+    },
+    {
+      "id": "step1",
+      "from": "start",
+      "to": "next",
+      "label": "save works",
+      "labelAt": [
+        165,
+        151
+      ]
+    },
+    {
+      "id": "step2",
+      "from": "next",
+      "to": "result",
+      "label": "once saved"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "ELI5",
+      "items": [
+        "Leglas could lose a request if the retry failed to save. It now keeps the original until the new request is saved. You can try again with the same pictures."
+      ]
+    }
+  ]
+}
