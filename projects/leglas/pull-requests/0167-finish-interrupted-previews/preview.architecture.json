@@ -1,0 +1,120 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "The proxy closes interrupted responses",
+  "locale": "en",
+  "output": "preview.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "2664236b9136ad0d74f6b093670dbb00f5c353d9"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "origin",
+   "type": "backend",
+   "label": "Dev server",
+   "sublabel": "Sends response headers",
+   "sources": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 96
+    }
+   ]
+  },
+  {
+   "id": "proxy",
+   "type": "backend",
+   "label": "Preview proxy",
+   "sublabel": "Watches for stream errors",
+   "sources": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 109
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "fail",
+   "type": "frontend",
+   "label": "Aborted response",
+   "sublabel": "Client gets a read error",
+   "sources": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 109
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "normal",
+   "type": "frontend",
+   "label": "Normal response",
+   "sublabel": "Stream to completion",
+   "sources": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 110
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "proxy",
+   "label": "Start response",
+   "citations": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 109
+    }
+   ],
+   "from": "origin"
+  },
+  {
+   "id": "e1",
+   "to": "fail",
+   "label": "Stream error",
+   "citations": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 109
+    }
+   ],
+   "from": "proxy",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "normal",
+   "label": "Normal end",
+   "citations": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 110
+    }
+   ],
+   "from": "proxy"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Runtime",
+   "items": [
+    "An upstream error after headers left the downstream response open.",
+    "The proxy now destroys that response when the upstream read fails.",
+    "Clients see a failed download and can retry."
+   ]
+  }
+ ]
+}

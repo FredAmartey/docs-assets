@@ -120,6 +120,7 @@ documents.
 | `0161-deps` | [#161](https://github.com/FredAmartey/leglas/pull/161) |
 | `0162-share-vite-modules` | [#162](https://github.com/FredAmartey/leglas/pull/162) |
 | `0165-missing-browser-opener` | [#165](https://github.com/FredAmartey/leglas/pull/165) |
+| `0167-finish-interrupted-previews` | [#167](https://github.com/FredAmartey/leglas/pull/167) |
 
 Historical links should pin the commit that introduced this batch. Do not
 replace an existing capture in place.

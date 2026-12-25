@@ -1,0 +1,120 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Leglas stops waiting when a download breaks",
+  "locale": "en",
+  "output": "preview-plain.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "2664236b9136ad0d74f6b093670dbb00f5c353d9"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "origin",
+   "type": "backend",
+   "label": "Your dev server",
+   "sublabel": "Starts sending the page",
+   "sources": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 96
+    }
+   ]
+  },
+  {
+   "id": "proxy",
+   "type": "backend",
+   "label": "Leglas preview",
+   "sublabel": "Watches for a broken download",
+   "sources": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 109
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "fail",
+   "type": "frontend",
+   "label": "Stop the download",
+   "sublabel": "Browser sees a failure",
+   "sources": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 109
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "normal",
+   "type": "frontend",
+   "label": "Finish the download",
+   "sublabel": "Browser gets the page",
+   "sources": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 110
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "proxy",
+   "label": "Start the download",
+   "citations": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 109
+    }
+   ],
+   "from": "origin"
+  },
+  {
+   "id": "e1",
+   "to": "fail",
+   "label": "Connection breaks",
+   "citations": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 109
+    }
+   ],
+   "from": "proxy",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "normal",
+   "label": "Page arrives",
+   "citations": [
+    {
+     "path": "packages/server/src/proxy.ts",
+     "line": 110
+    }
+   ],
+   "from": "proxy"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "ELI5",
+   "items": [
+    "When a dev server stopped partway through a download the browser kept waiting.",
+    "Leglas now closes the connection when that download breaks.",
+    "You can reload once the server is back."
+   ]
+  }
+ ]
+}
