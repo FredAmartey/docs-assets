@@ -135,6 +135,7 @@ documents.
 | `0176-preserve-request-text` | [#176](https://github.com/FredAmartey/leglas/pull/176) |
 | `0177-keep-captures-on-queue-errors` | [#177](https://github.com/FredAmartey/leglas/pull/177) |
 | `0178-preserve-failed-retries` | [#178](https://github.com/FredAmartey/leglas/pull/178) |
+| `0179-close-generation-fixture` | [#179](https://github.com/FredAmartey/leglas/pull/179) |
 
 Historical links should pin the commit that introduced this batch. Do not
 replace an existing capture in place.

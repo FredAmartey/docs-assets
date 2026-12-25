@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Agent tests close builds before cleanup",
+    "output": "change.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      740,
+      340
+    ],
+    "repository": {
+      "provider": "github",
+      "url": "https://github.com/FredAmartey/leglas",
+      "revision": "6c6e11bbd079db2266de7decca3d4362da30cfa9"
+    }
+  },
+  "components": [
+    {
+      "id": "start",
+      "type": "backend",
+      "label": "Generation tests",
+      "sublabel": "temporary projects",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/generation/generation.test.ts",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "id": "target",
+      "type": "backend",
+      "label": "Record tests",
+      "sublabel": "check saved history",
+      "pos": [
+        450,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/generation/generation.test.ts",
+          "line": 2261
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "backend",
+      "label": "Agent fixture",
+      "sublabel": "recording disabled",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/generation/generation.test.ts",
+          "line": 2566
+        }
+      ],
+      "tag": "changed"
+    },
+    {
+      "id": "result",
+      "type": "backend",
+      "label": "Project teardown",
+      "sublabel": "close before removal",
+      "pos": [
+        450,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/generation/generation.test.ts",
+          "line": 2584
+        }
+      ],
+      "tag": "changed"
+    }
+  ],
+  "connections": [
+    {
+      "id": "step0",
+      "from": "start",
+      "to": "target",
+      "label": "test persistence"
+    },
+    {
+      "id": "step1",
+      "from": "start",
+      "to": "next",
+      "label": "test agent runs",
+      "labelAt": [
+        165,
+        151
+      ]
+    },
+    {
+      "id": "step2",
+      "from": "next",
+      "to": "result",
+      "label": "finish tests",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Change",
+      "items": [
+        "The agent tests could write build history after cleanup started. They now skip those writes and close the build before removing the folder. The tests that check saved history still run."
+      ]
+    }
+  ]
+}
