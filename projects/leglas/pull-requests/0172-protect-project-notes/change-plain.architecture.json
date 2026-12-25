@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Leglas leaves unclear sections untouched",
+    "output": "change-plain.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      740,
+      340
+    ],
+    "repository": {
+      "provider": "github",
+      "url": "https://github.com/FredAmartey/leglas",
+      "revision": "af6cc46b8cb969a86f44d056999283c7f4c3e90f"
+    }
+  },
+  "components": [
+    {
+      "id": "start",
+      "type": "backend",
+      "label": "Setup",
+      "sublabel": "checks both marks",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/cli/src/init.ts",
+          "line": 153
+        }
+      ],
+      "tag": "changed"
+    },
+    {
+      "id": "target",
+      "type": "external",
+      "label": "Requested update",
+      "sublabel": "replaces one section",
+      "pos": [
+        450,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/cli/src/init.ts",
+          "line": 173
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "backend",
+      "label": "Unclear section",
+      "sublabel": "plans no writes",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/cli/src/init.ts",
+          "line": 168
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "type": "frontend",
+      "label": "Setup stops",
+      "sublabel": "reports a problem",
+      "pos": [
+        450,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/cli/src/run-init.ts",
+          "line": 37
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "step0",
+      "from": "start",
+      "to": "target",
+      "label": "one clear pair",
+      "variant": "emphasis"
+    },
+    {
+      "id": "step1",
+      "from": "start",
+      "to": "next",
+      "label": "unclear pair",
+      "labelAt": [
+        165,
+        151
+      ]
+    },
+    {
+      "id": "step2",
+      "from": "next",
+      "to": "result",
+      "label": "reports error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "ELI5",
+      "items": [
+        "Leglas could erase notes after a missing end mark. It now stops if the section is unclear. Your notes stay in place."
+      ]
+    }
+  ]
+}
