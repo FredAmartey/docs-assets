@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Leglas keeps screenshots during queue repairs",
+    "output": "change.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      740,
+      340
+    ],
+    "repository": {
+      "provider": "github",
+      "url": "https://github.com/FredAmartey/leglas",
+      "revision": "2f274f7f1c3f6776c7985259076152a11f86e9a0"
+    }
+  },
+  "components": [
+    {
+      "id": "start",
+      "type": "backend",
+      "label": "Startup queue check",
+      "sublabel": "reads the queue and IDs",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/server.ts",
+          "line": 2716
+        }
+      ],
+      "tag": "changed"
+    },
+    {
+      "id": "target",
+      "type": "backend",
+      "label": "Expire stale uploads",
+      "sublabel": "keeps all request captures",
+      "pos": [
+        450,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/server.ts",
+          "line": 2728
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "backend",
+      "label": "Capture allowlist",
+      "sublabel": "queued IDs plus show",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/requests/attachments.ts",
+          "line": 466
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "type": "backend",
+      "label": "Capture cleanup",
+      "sublabel": "deletes unlisted folders",
+      "pos": [
+        450,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/requests/attachments.ts",
+          "line": 476
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "step0",
+      "from": "start",
+      "to": "target",
+      "label": "uncertain IDs",
+      "variant": "emphasis"
+    },
+    {
+      "id": "step1",
+      "from": "start",
+      "to": "next",
+      "label": "safe to prune",
+      "labelAt": [
+        165,
+        151
+      ]
+    },
+    {
+      "id": "step2",
+      "from": "next",
+      "to": "result",
+      "label": "passes folder names"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Change",
+      "items": [
+        "Leglas used to delete screenshots when it couldn\u2019t read saved requests. It now keeps them if the read fails or a request number could be a guess. You can repair the queue without losing the pictures."
+      ]
+    }
+  ]
+}
