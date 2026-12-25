@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Leglas keeps split characters intact",
+    "output": "change-plain.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      740,
+      340
+    ],
+    "repository": {
+      "provider": "github",
+      "url": "https://github.com/FredAmartey/leglas",
+      "revision": "67cfe8a8b44e1ceebe33f3c026fc5d5dadd1f069"
+    }
+  },
+  "components": [
+    {
+      "id": "start",
+      "type": "backend",
+      "label": "Shared text reader",
+      "sublabel": "25 request types",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/server.ts",
+          "line": 388
+        }
+      ],
+      "tag": "changed"
+    },
+    {
+      "id": "target",
+      "type": "external",
+      "label": "Invalid input",
+      "sublabel": "returns an error",
+      "pos": [
+        450,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/server.ts",
+          "line": 399
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "backend",
+      "label": "Request check",
+      "sublabel": "checks the instructions",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/server.ts",
+          "line": 1780
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "type": "frontend",
+      "label": "Saved requests",
+      "sublabel": "keep the original text",
+      "pos": [
+        450,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/server.ts",
+          "line": 1874
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "step0",
+      "from": "start",
+      "to": "target",
+      "label": "rejects bad data",
+      "variant": "emphasis"
+    },
+    {
+      "id": "step1",
+      "from": "start",
+      "to": "next",
+      "label": "passes the text",
+      "labelAt": [
+        165,
+        151
+      ]
+    },
+    {
+      "id": "step2",
+      "from": "next",
+      "to": "result",
+      "label": "saves instructions"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "ELI5",
+      "items": [
+        "Leglas could garble a letter when its bytes arrived separately. The shared reader now waits for the whole character. The saved request keeps the text you sent."
+      ]
+    }
+  ]
+}

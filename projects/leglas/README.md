@@ -132,6 +132,7 @@ documents.
 | `0173-protect-recovery` | [#173](https://github.com/FredAmartey/leglas/pull/173) |
 | `0174-share-test-posts` | [#174](https://github.com/FredAmartey/leglas/pull/174) |
 | `0175-release-check` | [#175](https://github.com/FredAmartey/leglas/pull/175) |
+| `0176-preserve-request-text` | [#176](https://github.com/FredAmartey/leglas/pull/176) |
 
 Historical links should pin the commit that introduced this batch. Do not
 replace an existing capture in place.

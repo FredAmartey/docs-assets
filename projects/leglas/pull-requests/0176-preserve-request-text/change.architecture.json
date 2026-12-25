@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Leglas keeps split characters intact",
+    "output": "change.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      740,
+      340
+    ],
+    "repository": {
+      "provider": "github",
+      "url": "https://github.com/FredAmartey/leglas",
+      "revision": "67cfe8a8b44e1ceebe33f3c026fc5d5dadd1f069"
+    }
+  },
+  "components": [
+    {
+      "id": "start",
+      "type": "backend",
+      "label": "JSON request reader",
+      "sublabel": "25 POST routes",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/server.ts",
+          "line": 388
+        }
+      ],
+      "tag": "changed"
+    },
+    {
+      "id": "target",
+      "type": "external",
+      "label": "Invalid request body",
+      "sublabel": "returns HTTP 400",
+      "pos": [
+        450,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/server.ts",
+          "line": 399
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "backend",
+      "label": "Request handler",
+      "sublabel": "checks the intent",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/server.ts",
+          "line": 1780
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "type": "frontend",
+      "label": "Request queue",
+      "sublabel": "stores the original text",
+      "pos": [
+        450,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/server.ts",
+          "line": 1874
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "step0",
+      "from": "start",
+      "to": "target",
+      "label": "rejects bad input",
+      "variant": "emphasis"
+    },
+    {
+      "id": "step1",
+      "from": "start",
+      "to": "next",
+      "label": "passes parsed data",
+      "labelAt": [
+        165,
+        151
+      ]
+    },
+    {
+      "id": "step2",
+      "from": "next",
+      "to": "result",
+      "label": "queues intent"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Change",
+      "items": [
+        "Leglas could garble a letter when its bytes arrived separately. The shared reader now waits for the whole character. The saved request keeps the text you sent."
+      ]
+    }
+  ]
+}
