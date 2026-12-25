@@ -139,6 +139,7 @@ documents.
 | `0180-variation-parent` | [#180](https://github.com/FredAmartey/leglas/pull/180) |
 | `0181-variation-release` | [#181](https://github.com/FredAmartey/leglas/pull/181) |
 | `0182-tunnel-fixtures` | [#182](https://github.com/FredAmartey/leglas/pull/182) |
+| `0183-config-recovery` | [#183](https://github.com/FredAmartey/leglas/pull/183) |
 
 Historical links should pin the commit that introduced this batch. Do not
 replace an existing capture in place.

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b97e8e66-6b9c-4837-8243-5acb15c28adf",
+  "ok": true,
+  "command": "deliver",
+  "type": "architecture",
+  "input": "change-plain.architecture.json",
+  "output": "change-plain.html",
+  "specification": {
+    "sha256": "36ab0d2ebbe5cabfd53dd6b7216fc5fe1e8af40efb41ecd11bcc45017b258104",
+    "bytes": 2601
+  },
+  "artifact": {
+    "sha256": "99714bb56b2b53dff180451782f3551402c8f94c35896038f62de00d3a353b34",
+    "bytes": 1207610
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  },
+  "evidence": {
+    "verified": true,
+    "repository": "https://github.com/FredAmartey/leglas",
+    "revision": "b4910e04e90594ec0ed13eccc94e87f11224f32b",
+    "references": 4
+  },
+  "diagnostics": [
+    {
+      "code": "repository-evidence/comment-only-citation",
+      "severity": "warning",
+      "message": "/components/2/sources/0 cites only comments or blank lines (packages/server/src/agents/agents.ts:717); cite executable code or a live call site for behavior claims.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/components/2/sources/0",
+        "diagramType": "architecture",
+        "collection": "components",
+        "nodeId": "next",
+        "componentId": "next"
+      },
+      "evidence": {
+        "sourcePath": "packages/server/src/agents/agents.ts",
+        "line": 717,
+        "revision": "b4910e04e90594ec0ed13eccc94e87f11224f32b"
+      },
+      "supportedFixes": [
+        "expand or move the cited range to include executable code or the live call site"
+      ]
+    }
+  ],
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "disabled"
+  }
+}
