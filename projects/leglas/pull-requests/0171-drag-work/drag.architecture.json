@@ -1,0 +1,119 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Area selection checks the next hit in document order",
+  "locale": "en",
+  "output": "drag.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "20fe2bbce3af711a983d84d6cfee37adb469ac74"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "drag",
+   "type": "frontend",
+   "label": "Area selection",
+   "sublabel": "Get elements in DOM order",
+   "sources": [
+    {
+     "path": "packages/shell/src/annotate/AnnotateLayer.tsx",
+     "line": 380
+    }
+   ]
+  },
+  {
+   "id": "hits",
+   "type": "frontend",
+   "label": "Filter visible overlaps",
+   "sublabel": "Keep document order",
+   "sources": [
+    {
+     "path": "packages/shell/src/annotate/AnnotateLayer.tsx",
+     "line": 383
+    }
+   ]
+  },
+  {
+   "id": "covered",
+   "type": "frontend",
+   "label": "Native containment check",
+   "sublabel": "Test only the next hit",
+   "sources": [
+    {
+     "path": "packages/shell/src/annotate/AnnotateLayer.tsx",
+     "line": 391
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "note",
+   "type": "frontend",
+   "label": "Area note targets",
+   "sublabel": "Keep bounds and contents",
+   "sources": [
+    {
+     "path": "packages/shell/src/annotate/AnnotateLayer.tsx",
+     "line": 409
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "hits",
+   "label": "Elements and region",
+   "citations": [
+    {
+     "path": "packages/shell/src/annotate/AnnotateLayer.tsx",
+     "line": 383
+    }
+   ],
+   "from": "drag"
+  },
+  {
+   "id": "e1",
+   "to": "covered",
+   "label": "Ordered intersections",
+   "citations": [
+    {
+     "path": "packages/shell/src/annotate/AnnotateLayer.tsx",
+     "line": 391
+    }
+   ],
+   "from": "hits",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "note",
+   "label": "Innermost matches",
+   "citations": [
+    {
+     "path": "packages/shell/src/annotate/AnnotateLayer.tsx",
+     "line": 409
+    }
+   ],
+   "from": "covered"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Runtime",
+   "items": [
+    "Area selection used to compare each hit against the entire list.",
+    "The next hit in document order now tells us whether to skip a parent.",
+    "The browser method works even on forms with a field named contains."
+   ]
+  }
+ ]
+}

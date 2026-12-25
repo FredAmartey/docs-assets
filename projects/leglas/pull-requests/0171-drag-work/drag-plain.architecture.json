@@ -1,0 +1,119 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Leglas now checks one neighbor",
+  "locale": "en",
+  "output": "drag-plain.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "20fe2bbce3af711a983d84d6cfee37adb469ac74"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "drag",
+   "type": "frontend",
+   "label": "Drag across the page",
+   "sublabel": "Use page order",
+   "sources": [
+    {
+     "path": "packages/shell/src/annotate/AnnotateLayer.tsx",
+     "line": 380
+    }
+   ]
+  },
+  {
+   "id": "hits",
+   "type": "frontend",
+   "label": "Find overlapping items",
+   "sublabel": "Keep the same order",
+   "sources": [
+    {
+     "path": "packages/shell/src/annotate/AnnotateLayer.tsx",
+     "line": 383
+    }
+   ]
+  },
+  {
+   "id": "covered",
+   "type": "frontend",
+   "label": "Check the next item",
+   "sublabel": "Skip boxes containing it",
+   "sources": [
+    {
+     "path": "packages/shell/src/annotate/AnnotateLayer.tsx",
+     "line": 391
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "note",
+   "type": "frontend",
+   "label": "Select the area",
+   "sublabel": "Keep position and text",
+   "sources": [
+    {
+     "path": "packages/shell/src/annotate/AnnotateLayer.tsx",
+     "line": 409
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "hits",
+   "label": "Items and area",
+   "citations": [
+    {
+     "path": "packages/shell/src/annotate/AnnotateLayer.tsx",
+     "line": 383
+    }
+   ],
+   "from": "drag"
+  },
+  {
+   "id": "e1",
+   "to": "covered",
+   "label": "Items in order",
+   "citations": [
+    {
+     "path": "packages/shell/src/annotate/AnnotateLayer.tsx",
+     "line": 391
+    }
+   ],
+   "from": "hits",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "note",
+   "label": "Items inside those boxes",
+   "citations": [
+    {
+     "path": "packages/shell/src/annotate/AnnotateLayer.tsx",
+     "line": 409
+    }
+   ],
+   "from": "covered"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "ELI5",
+   "items": [
+    "Leglas used to search the whole list for items inside each box.",
+    "Now it only needs to check the next item.",
+    "The same area opens sooner on long tables."
+   ]
+  }
+ ]
+}

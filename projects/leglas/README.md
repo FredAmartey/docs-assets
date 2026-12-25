@@ -127,6 +127,7 @@ documents.
 | `0168-watcher-handoff` | [#168](https://github.com/FredAmartey/leglas/pull/168) |
 | `0169-quiet-lineage` | [#169](https://github.com/FredAmartey/leglas/pull/169) |
 | `0170-release-runtime` | [#170](https://github.com/FredAmartey/leglas/pull/170) |
+| `0171-drag-work` | [#171](https://github.com/FredAmartey/leglas/pull/171) |
 
 Historical links should pin the commit that introduced this batch. Do not
 replace an existing capture in place.
