@@ -1,0 +1,97 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "A stopped build keeps its outside file warning",
+  "locale": "en",
+  "output": "warning.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "1251ce9ea298ee415ef1a8fc4854290e8f68a4a1"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "scan",
+   "type": "backend",
+   "label": "Stopped build exits",
+   "sublabel": "Check its stray edits",
+   "sources": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 1029
+    }
+   ]
+  },
+  {
+   "id": "warn",
+   "type": "backend",
+   "label": "Keep the warning",
+   "sublabel": "On the stopped slot",
+   "sources": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 811
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "tally",
+   "type": "backend",
+   "label": "Count failures",
+   "sublabel": "Failed slots only",
+   "sources": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 714
+    }
+   ],
+   "change": "modified"
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "warn",
+   "label": "Outside file found",
+   "citations": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 811
+    }
+   ],
+   "from": "scan",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "tally",
+   "label": "Not counted",
+   "citations": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 714
+    }
+   ],
+   "from": "warn",
+   "change": "modified"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Runtime",
+   "items": [
+    "A stop used to discard the outside file warning found after the build exited.",
+    "The stopped slot now keeps that warning and saves it.",
+    "Only failed slots count toward the rule that stops the others."
+   ]
+  }
+ ]
+}
