@@ -1,0 +1,120 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "The runner checks for attached watchers before reading settings",
+  "locale": "en",
+  "output": "watcher.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "e9ef346918cc2acca39f5b0c1b9eb5b008a5e4f6"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "poll",
+   "type": "backend",
+   "label": "Idle runner poll",
+   "sublabel": "No active turn",
+   "sources": [
+    {
+     "path": "packages/server/src/agents/runner.ts",
+     "line": 766
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "type": "backend",
+   "label": "Attachment check",
+   "sublabel": "Watcher or MCP host",
+   "sources": [
+    {
+     "path": "packages/server/src/agents/runner.ts",
+     "line": 775
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "yield",
+   "type": "external",
+   "label": "External turn",
+   "sublabel": "Keep the runner idle",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 2227
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "type": "backend",
+   "label": "Settings read",
+   "sublabel": "Recheck before pickup",
+   "sources": [
+    {
+     "path": "packages/server/src/agents/runner.ts",
+     "line": 755
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "guard",
+   "label": "Check before ticking",
+   "citations": [
+    {
+     "path": "packages/server/src/agents/runner.ts",
+     "line": 775
+    }
+   ],
+   "from": "poll",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "yield",
+   "label": "Already attached",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 2227
+    }
+   ],
+   "from": "guard",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "read",
+   "label": "No external owner",
+   "citations": [
+    {
+     "path": "packages/server/src/agents/runner.ts",
+     "line": 755
+    }
+   ],
+   "from": "guard"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Runtime",
+   "items": [
+    "Settings reads could make every watcher heartbeat see a busy runner.",
+    "An idle runner now checks for a watcher or MCP host before it starts a read.",
+    "The second check still catches arrivals during the read."
+   ]
+  }
+ ]
+}

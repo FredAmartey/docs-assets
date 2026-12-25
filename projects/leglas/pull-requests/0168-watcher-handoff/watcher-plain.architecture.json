@@ -1,0 +1,120 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "The server now lets a watcher go first",
+  "locale": "en",
+  "output": "watcher-plain.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "e9ef346918cc2acca39f5b0c1b9eb5b008a5e4f6"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "poll",
+   "type": "backend",
+   "label": "Check for work",
+   "sublabel": "No active turn",
+   "sources": [
+    {
+     "path": "packages/server/src/agents/runner.ts",
+     "line": 766
+    }
+   ]
+  },
+  {
+   "id": "guard",
+   "type": "backend",
+   "label": "Check who is connected",
+   "sublabel": "Watcher or host",
+   "sources": [
+    {
+     "path": "packages/server/src/agents/runner.ts",
+     "line": 775
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "yield",
+   "type": "external",
+   "label": "Leave the turn free",
+   "sublabel": "Let the watcher work",
+   "sources": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 2227
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "type": "backend",
+   "label": "Read the settings",
+   "sublabel": "Check again before starting",
+   "sources": [
+    {
+     "path": "packages/server/src/agents/runner.ts",
+     "line": 755
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "guard",
+   "label": "Check before reading",
+   "citations": [
+    {
+     "path": "packages/server/src/agents/runner.ts",
+     "line": 775
+    }
+   ],
+   "from": "poll",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "yield",
+   "label": "Already connected",
+   "citations": [
+    {
+     "path": "packages/server/src/server.ts",
+     "line": 2227
+    }
+   ],
+   "from": "guard",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "read",
+   "label": "Nobody connected",
+   "citations": [
+    {
+     "path": "packages/server/src/agents/runner.ts",
+     "line": 755
+    }
+   ],
+   "from": "guard"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "ELI5",
+   "items": [
+    "The server used to look busy whenever it read settings.",
+    "It now skips the read when a watcher or connected host has the turn.",
+    "It checks again after reading in case someone joined."
+   ]
+  }
+ ]
+}
