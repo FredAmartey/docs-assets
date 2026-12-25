@@ -1,0 +1,148 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Version 1.5.3 aligns both packages and the plugin",
+  "locale": "en",
+  "output": "release.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "17a48601d730f87d5989cd04eee573b69bf4c2b8"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "cli",
+   "type": "backend",
+   "label": "leglas",
+   "sublabel": "1.5.3",
+   "sources": [
+    {
+     "path": "packages/cli/package.json",
+     "line": 3
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "mcp",
+   "type": "backend",
+   "label": "leglas-mcp",
+   "sublabel": "1.5.3",
+   "sources": [
+    {
+     "path": "packages/mcp/package.json",
+     "line": 3
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "plugin",
+   "type": "backend",
+   "label": "Plugin manifest",
+   "sublabel": "1.5.3",
+   "sources": [
+    {
+     "path": "plugin.json",
+     "line": 4
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "tag",
+   "type": "backend",
+   "label": "Publish workflow",
+   "sublabel": "Verify the tag",
+   "sources": [
+    {
+     "path": ".github/workflows/publish.yml",
+     "line": 42
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "type": "backend",
+   "label": "Release notes",
+   "sublabel": "Dated entry for 1.5.3",
+   "sources": [
+    {
+     "path": "CHANGELOG.md",
+     "line": 11
+    }
+   ],
+   "change": "modified"
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "tag",
+   "label": "CLI version",
+   "citations": [
+    {
+     "path": ".github/workflows/publish.yml",
+     "line": 42
+    }
+   ],
+   "from": "cli",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "tag",
+   "label": "MCP version",
+   "citations": [
+    {
+     "path": ".github/workflows/publish.yml",
+     "line": 42
+    }
+   ],
+   "from": "mcp",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "tag",
+   "label": "Plugin version",
+   "citations": [
+    {
+     "path": ".github/workflows/publish.yml",
+     "line": 42
+    }
+   ],
+   "from": "plugin",
+   "change": "modified"
+  },
+  {
+   "id": "e3",
+   "to": "notes",
+   "label": "Released version",
+   "citations": [
+    {
+     "path": "CHANGELOG.md",
+     "line": 11
+    }
+   ],
+   "from": "tag"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Runtime",
+   "items": [
+    "Both manifests and the plugin declared 1.5.2.",
+    "All three now match the next tag and the changelog names the release.",
+    "Publishing still requires a separate tag push."
+   ]
+  }
+ ]
+}

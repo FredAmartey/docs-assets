@@ -1,0 +1,148 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "The next release updates all three",
+  "locale": "en",
+  "output": "release-plain.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "17a48601d730f87d5989cd04eee573b69bf4c2b8"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "cli",
+   "type": "backend",
+   "label": "Command line tool",
+   "sublabel": "New version",
+   "sources": [
+    {
+     "path": "packages/cli/package.json",
+     "line": 3
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "mcp",
+   "type": "backend",
+   "label": "Tool for agents",
+   "sublabel": "New version",
+   "sources": [
+    {
+     "path": "packages/mcp/package.json",
+     "line": 3
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "plugin",
+   "type": "backend",
+   "label": "Agent plugin",
+   "sublabel": "New version",
+   "sources": [
+    {
+     "path": "plugin.json",
+     "line": 4
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "tag",
+   "type": "backend",
+   "label": "Check before publishing",
+   "sublabel": "Match all three versions",
+   "sources": [
+    {
+     "path": ".github/workflows/publish.yml",
+     "line": 42
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "type": "backend",
+   "label": "Read release notes",
+   "sublabel": "Variations and request fixes",
+   "sources": [
+    {
+     "path": "CHANGELOG.md",
+     "line": 11
+    }
+   ],
+   "change": "modified"
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "tag",
+   "label": "Tool version",
+   "citations": [
+    {
+     "path": ".github/workflows/publish.yml",
+     "line": 42
+    }
+   ],
+   "from": "cli",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "tag",
+   "label": "Agent tool version",
+   "citations": [
+    {
+     "path": ".github/workflows/publish.yml",
+     "line": 42
+    }
+   ],
+   "from": "mcp",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "tag",
+   "label": "Plugin version",
+   "citations": [
+    {
+     "path": ".github/workflows/publish.yml",
+     "line": 42
+    }
+   ],
+   "from": "plugin",
+   "change": "modified"
+  },
+  {
+   "id": "e3",
+   "to": "notes",
+   "label": "Published version",
+   "citations": [
+    {
+     "path": "CHANGELOG.md",
+     "line": 11
+    }
+   ],
+   "from": "tag"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "ELI5",
+   "items": [
+    "Both tools and the plugin showed the previous version.",
+    "All three now match the version in the release notes.",
+    "They only ship after a separate publishing step."
+   ]
+  }
+ ]
+}

@@ -137,6 +137,7 @@ documents.
 | `0178-preserve-failed-retries` | [#178](https://github.com/FredAmartey/leglas/pull/178) |
 | `0179-close-generation-fixture` | [#179](https://github.com/FredAmartey/leglas/pull/179) |
 | `0180-variation-parent` | [#180](https://github.com/FredAmartey/leglas/pull/180) |
+| `0181-variation-release` | [#181](https://github.com/FredAmartey/leglas/pull/181) |
 
 Historical links should pin the commit that introduced this batch. Do not
 replace an existing capture in place.
