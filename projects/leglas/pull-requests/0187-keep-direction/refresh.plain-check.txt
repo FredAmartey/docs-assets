@@ -1,0 +1,4 @@
+structure: PASS
+labels: 0 FAIL, 1 WARN
+  WARN over-four components[0].sublabel "Alone or side by side" (5 words)
+result: PASS

@@ -1,0 +1,98 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Refreshing keeps you on the same design",
+  "locale": "en",
+  "output": "refresh-plain.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "2aa3fb652779b5a59db3a929cc4eb37e33f3da6c"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "pick",
+   "type": "frontend",
+   "label": "You open a design",
+   "sublabel": "Alone or side by side",
+   "sources": [
+    {
+     "path": "packages/shell/src/Shell.tsx",
+     "line": 1250
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "store",
+   "type": "database",
+   "label": "Remember your place",
+   "sublabel": "Separate for each tab",
+   "sources": [
+    {
+     "path": "packages/shell/src/place.ts",
+     "line": 29
+    }
+   ],
+   "change": "added"
+  },
+  {
+   "id": "load",
+   "type": "frontend",
+   "label": "You refresh the page",
+   "sublabel": "Links still come first",
+   "sources": [
+    {
+     "path": "packages/shell/src/useShellState.ts",
+     "line": 91
+    }
+   ],
+   "change": "modified"
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "store",
+   "label": "Save your place",
+   "citations": [
+    {
+     "path": "packages/shell/src/place.ts",
+     "line": 29
+    }
+   ],
+   "from": "pick",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "load",
+   "label": "Look it up",
+   "citations": [
+    {
+     "path": "packages/shell/src/useShellState.ts",
+     "line": 91
+    }
+   ],
+   "from": "store",
+   "change": "modified"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "ELI5",
+   "items": [
+    "Refreshing used to send you back to the first design.",
+    "Each tab now remembers the design you had open.",
+    "You can refresh without losing your place."
+   ]
+  }
+ ]
+}

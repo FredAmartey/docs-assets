@@ -143,6 +143,7 @@ documents.
 | `0184-direction-isolation` | [#184](https://github.com/FredAmartey/leglas/pull/184) |
 | `0185-preview-switch` | [#185](https://github.com/FredAmartey/leglas/pull/185) |
 | `0186-placeholder-restore` | [#186](https://github.com/FredAmartey/leglas/pull/186) |
+| `0187-keep-direction` | [#187](https://github.com/FredAmartey/leglas/pull/187) |
 
 Historical links should pin the commit that introduced this batch. Do not
 replace an existing capture in place.

@@ -1,0 +1,98 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "A refresh reopens the saved direction",
+  "locale": "en",
+  "output": "refresh.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "2aa3fb652779b5a59db3a929cc4eb37e33f3da6c"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "pick",
+   "type": "frontend",
+   "label": "Direction changes",
+   "sublabel": "Or its comparison",
+   "sources": [
+    {
+     "path": "packages/shell/src/Shell.tsx",
+     "line": 1250
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "store",
+   "type": "database",
+   "label": "Session storage",
+   "sublabel": "One entry per tab",
+   "sources": [
+    {
+     "path": "packages/shell/src/place.ts",
+     "line": 29
+    }
+   ],
+   "change": "added"
+  },
+  {
+   "id": "load",
+   "type": "frontend",
+   "label": "Page loads",
+   "sublabel": "Link, saved, first",
+   "sources": [
+    {
+     "path": "packages/shell/src/useShellState.ts",
+     "line": 91
+    }
+   ],
+   "change": "modified"
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "store",
+   "label": "Save place",
+   "citations": [
+    {
+     "path": "packages/shell/src/place.ts",
+     "line": 29
+    }
+   ],
+   "from": "pick",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "load",
+   "label": "Read place",
+   "citations": [
+    {
+     "path": "packages/shell/src/useShellState.ts",
+     "line": 91
+    }
+   ],
+   "from": "store",
+   "change": "modified"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Runtime",
+   "items": [
+    "A refresh used to open the first direction every time.",
+    "The tab now saves its direction and comparison and reads them on load.",
+    "A link still comes first and a missing direction falls back to the first one."
+   ]
+  }
+ ]
+}
