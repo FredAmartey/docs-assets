@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Each preview gets its own checkout",
+    "output": "change.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      740,
+      340
+    ],
+    "repository": {
+      "provider": "github",
+      "url": "https://github.com/FredAmartey/leglas",
+      "revision": "167bd3b1054e74818875c38e936fca1e73f8eb82"
+    }
+  },
+  "components": [
+    {
+      "id": "start",
+      "type": "backend",
+      "label": "Preview launch",
+      "sublabel": "reserves a directory",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/branches/worktree.ts",
+          "line": 112
+        }
+      ],
+      "tag": "changed"
+    },
+    {
+      "id": "target",
+      "type": "external",
+      "label": "Git worktree",
+      "sublabel": "uses the reserved path",
+      "pos": [
+        450,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/branches/worktree.ts",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "backend",
+      "label": "Stop request",
+      "sublabel": "waits for the app",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/branches/worktree.ts",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "type": "frontend",
+      "label": "Checkout cleanup",
+      "sublabel": "removes only this path",
+      "pos": [
+        450,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/branches/worktree.ts",
+          "line": 115
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "step0",
+      "from": "start",
+      "to": "target",
+      "label": "checks out",
+      "variant": "emphasis"
+    },
+    {
+      "id": "step1",
+      "from": "start",
+      "to": "next",
+      "label": "on stop",
+      "labelAt": [
+        165,
+        151
+      ]
+    },
+    {
+      "id": "step2",
+      "from": "next",
+      "to": "result",
+      "label": "after exit"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Change",
+      "items": [
+        "Two previews could delete each other\u2019s files. Each launch now reserves a separate folder. Stopping one leaves the other running."
+      ]
+    }
+  ]
+}

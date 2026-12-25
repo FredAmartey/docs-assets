@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Each preview gets its own checkout",
+    "output": "change-plain.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      740,
+      340
+    ],
+    "repository": {
+      "provider": "github",
+      "url": "https://github.com/FredAmartey/leglas",
+      "revision": "167bd3b1054e74818875c38e936fca1e73f8eb82"
+    }
+  },
+  "components": [
+    {
+      "id": "start",
+      "type": "backend",
+      "label": "Start a preview",
+      "sublabel": "reserves a new folder",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/branches/worktree.ts",
+          "line": 112
+        }
+      ],
+      "tag": "changed"
+    },
+    {
+      "id": "target",
+      "type": "external",
+      "label": "Branch files",
+      "sublabel": "use that folder",
+      "pos": [
+        450,
+        40
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/branches/worktree.ts",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "backend",
+      "label": "Stop the preview",
+      "sublabel": "waits for the app",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/branches/worktree.ts",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "type": "frontend",
+      "label": "Folder cleanup",
+      "sublabel": "removes only this folder",
+      "pos": [
+        450,
+        200
+      ],
+      "size": [
+        250,
+        62
+      ],
+      "sources": [
+        {
+          "path": "packages/server/src/branches/worktree.ts",
+          "line": 115
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "step0",
+      "from": "start",
+      "to": "target",
+      "label": "copies files",
+      "variant": "emphasis"
+    },
+    {
+      "id": "step1",
+      "from": "start",
+      "to": "next",
+      "label": "on stop",
+      "labelAt": [
+        165,
+        151
+      ]
+    },
+    {
+      "id": "step2",
+      "from": "next",
+      "to": "result",
+      "label": "after exit"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "ELI5",
+      "items": [
+        "Two previews could delete each other\u2019s files. Each launch now reserves a separate folder. Stopping one leaves the other running."
+      ]
+    }
+  ]
+}
