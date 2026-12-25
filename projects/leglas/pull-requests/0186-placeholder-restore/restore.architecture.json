@@ -1,0 +1,123 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "The placeholder is back before a draft reports failure",
+  "locale": "en",
+  "output": "restore.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/FredAmartey/leglas.git",
+   "provider": "github",
+   "revision": "1b02c4a604c9563e373c11828475901490171132"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "run",
+   "type": "backend",
+   "label": "Build ends",
+   "sublabel": "Nonzero exit",
+   "sources": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 1026
+    }
+   ]
+  },
+  {
+   "id": "restore",
+   "type": "backend",
+   "label": "Restore placeholder",
+   "sublabel": "Slot marked failing",
+   "sources": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 700
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "failed",
+   "type": "backend",
+   "label": "Report failure",
+   "sublabel": "State and reason",
+   "sources": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 705
+    }
+   ],
+   "change": "modified"
+  },
+  {
+   "id": "stop",
+   "type": "backend",
+   "label": "Stop request",
+   "sublabel": "Skips failing slots",
+   "sources": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 1426
+    }
+   ],
+   "change": "modified"
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "to": "restore",
+   "label": "Failure found",
+   "citations": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 700
+    }
+   ],
+   "from": "run",
+   "change": "modified"
+  },
+  {
+   "id": "e1",
+   "to": "failed",
+   "label": "After the write",
+   "citations": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 705
+    }
+   ],
+   "from": "restore",
+   "change": "modified"
+  },
+  {
+   "id": "e2",
+   "to": "restore",
+   "label": "Waits for it",
+   "citations": [
+    {
+     "path": "packages/server/src/generation/generation.ts",
+     "line": 700
+    }
+   ],
+   "from": "stop",
+   "change": "modified"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Runtime",
+   "items": [
+    "Leglas used to report the failure and then restore the placeholder.",
+    "It now waits for the restore before setting the failed state.",
+    "A stop during that wait leaves the original failure in place."
+   ]
+  }
+ ]
+}
