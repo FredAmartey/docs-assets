@@ -9,7 +9,7 @@
   "repository": {
    "url": "https://github.com/FredAmartey/leglas.git",
    "provider": "github",
-   "revision": "61ede5d2d17bf4ce2994842e0cbef3d5606d56c9"
+   "revision": "b2f821917aba124833769e83062cbdbdb7e147f9"
   }
  },
  "layout": {
@@ -24,7 +24,7 @@
    "sources": [
     {
      "path": "packages/server/src/file-lock.ts",
-     "line": 103
+     "line": 109
     }
    ],
    "change": "modified"
@@ -50,7 +50,7 @@
    "sources": [
     {
      "path": "packages/server/src/file-lock.ts",
-     "line": 119
+     "line": 125
     }
    ],
    "change": "modified"
@@ -63,7 +63,7 @@
    "sources": [
     {
      "path": "packages/server/src/file-lock.ts",
-     "line": 152
+     "line": 158
     }
    ]
   }
@@ -89,7 +89,7 @@
    "citations": [
     {
      "path": "packages/server/src/file-lock.ts",
-     "line": 119
+     "line": 125
     }
    ],
    "from": "check",
@@ -102,7 +102,7 @@
    "citations": [
     {
      "path": "packages/server/src/file-lock.ts",
-     "line": 152
+     "line": 158
     }
    ],
    "from": "check",
