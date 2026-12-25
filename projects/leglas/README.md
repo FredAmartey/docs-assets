@@ -146,6 +146,7 @@ documents.
 | `0187-keep-direction` | [#187](https://github.com/FredAmartey/leglas/pull/187) |
 | `0188-stray-warning` | [#188](https://github.com/FredAmartey/leglas/pull/188) |
 | `0189-file-clock` | [#189](https://github.com/FredAmartey/leglas/pull/189) |
+| `0190-variation-release` | [#190](https://github.com/FredAmartey/leglas/pull/190) |
 
 Historical links should pin the commit that introduced this batch. Do not
 replace an existing capture in place.

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e51cbab2-5683-4c1c-8f0c-d0be84ab7e26",
+  "ok": true,
+  "command": "deliver",
+  "type": "architecture",
+  "input": "release.architecture.json",
+  "output": "release.html",
+  "specification": {
+    "sha256": "ea61f4aad78573936125298917dbf3f64ea9636ef8a3df78f8d8a40035a175b4",
+    "bytes": 2572
+  },
+  "artifact": {
+    "sha256": "b990d598a0350a319759745ed70b794eb36850ff0197410fdb378ac4595a3c0a",
+    "bytes": 1215119
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  },
+  "evidence": {
+    "verified": true,
+    "repository": "https://github.com/FredAmartey/leglas",
+    "revision": "6f833e2c8cf215c5f83f66b51be218e5d00ba913",
+    "references": 9
+  },
+  "diagnostics": [
+    {
+      "code": "repository-evidence/comment-only-citation",
+      "severity": "warning",
+      "message": "/components/3/sources/0 cites only comments or blank lines (.github/workflows/publish.yml:42); cite executable code or a live call site for behavior claims.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/components/3/sources/0",
+        "diagramType": "architecture",
+        "collection": "components",
+        "nodeId": "tag",
+        "componentId": "tag"
+      },
+      "evidence": {
+        "sourcePath": ".github/workflows/publish.yml",
+        "line": 42,
+        "revision": "6f833e2c8cf215c5f83f66b51be218e5d00ba913"
+      },
+      "supportedFixes": [
+        "expand or move the cited range to include executable code or the live call site"
+      ]
+    },
+    {
+      "code": "repository-evidence/comment-only-citation",
+      "severity": "warning",
+      "message": "/connections/0/citations/0 cites only comments or blank lines (.github/workflows/publish.yml:42); cite executable code or a live call site for behavior claims.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/connections/0/citations/0",
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 0,
+        "edgeId": "e0"
+      },
+      "evidence": {
+        "sourcePath": ".github/workflows/publish.yml",
+        "line": 42,
+        "revision": "6f833e2c8cf215c5f83f66b51be218e5d00ba913"
+      },
+      "supportedFixes": [
+        "expand or move the cited range to include executable code or the live call site"
+      ]
+    },
+    {
+      "code": "repository-evidence/comment-only-citation",
+      "severity": "warning",
+      "message": "/connections/1/citations/0 cites only comments or blank lines (.github/workflows/publish.yml:42); cite executable code or a live call site for behavior claims.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/connections/1/citations/0",
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 1,
+        "edgeId": "e1"
+      },
+      "evidence": {
+        "sourcePath": ".github/workflows/publish.yml",
+        "line": 42,
+        "revision": "6f833e2c8cf215c5f83f66b51be218e5d00ba913"
+      },
+      "supportedFixes": [
+        "expand or move the cited range to include executable code or the live call site"
+      ]
+    },
+    {
+      "code": "repository-evidence/comment-only-citation",
+      "severity": "warning",
+      "message": "/connections/2/citations/0 cites only comments or blank lines (.github/workflows/publish.yml:42); cite executable code or a live call site for behavior claims.",
+      "subject": {
+        "surface": "repository-evidence",
+        "path": "/connections/2/citations/0",
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 2,
+        "edgeId": "e2"
+      },
+      "evidence": {
+        "sourcePath": ".github/workflows/publish.yml",
+        "line": 42,
+        "revision": "6f833e2c8cf215c5f83f66b51be218e5d00ba913"
+      },
+      "supportedFixes": [
+        "expand or move the cited range to include executable code or the live call site"
+      ]
+    }
+  ],
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "disabled"
+  }
+}
